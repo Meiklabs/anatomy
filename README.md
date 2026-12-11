@@ -1,165 +1,165 @@
 <h1 align="center">Anatomy</h1>
 
-<p align="center"><b>A Claude skill that explains an idea by building it as a real, working object.</b><br>Also runs in Antigravity, OpenCode, Codex and MiniMax Code.<br>Crafted, interactive isometric figures with many small precise parts, in SVG, WebGL and 3D.</p>
+<p align="center"><b>Una skill de Claude que explica una idea construyéndola como un objeto real y funcional.</b><br>También corre en Antigravity, OpenCode, Codex y MiniMax Code.<br>Figuras isométricas interactivas y cuidadas, con muchas piezas pequeñas y precisas, en SVG, WebGL y 3D.</p>
 
 <p align="center">
-  <a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude_Code-skill-1b1b19?style=flat-square&logo=claude&logoColor=white" alt="Claude Code skill"></a>
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-compatible-1b1b19?style=flat-square" alt="Agent Skills compatible"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1b19?style=flat-square" alt="MIT license"></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.10-1b1b19?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 20.10 or later"></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/dependencies-0-1b1b19?style=flat-square" alt="No dependencies"></a>
+  <a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude_Code-skill-1b1b19?style=flat-square&logo=claude&logoColor=white" alt="Skill de Claude Code"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-compatible-1b1b19?style=flat-square" alt="Compatible con Agent Skills"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1b19?style=flat-square" alt="Licencia MIT"></a>
+  <a href="#requisitos"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.10-1b1b19?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 20.10 o superior"></a>
+  <a href="#requisitos"><img src="https://img.shields.io/badge/dependencies-0-1b1b19?style=flat-square" alt="Sin dependencias"></a>
   <a href="https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml"><img src="https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center">
-  <a href="https://skills.wheresryan.sh/anatomy"><img src="https://img.shields.io/badge/Website-skills.wheresryan.sh%2Fanatomy-1b1b19?style=for-the-badge" alt="Website: skills.wheresryan.sh/anatomy"></a>
+  <a href="https://skills.wheresryan.sh/anatomy"><img src="https://img.shields.io/badge/Website-skills.wheresryan.sh%2Fanatomy-1b1b19?style=for-the-badge" alt="Sitio web: skills.wheresryan.sh/anatomy"></a>
   &nbsp;
-  <a href="https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-1b1b19?style=for-the-badge&logo=github&logoColor=white" alt="Download ZIP"></a>
+  <a href="https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-1b1b19?style=for-the-badge&logo=github&logoColor=white" alt="Descargar ZIP"></a>
   &nbsp;
-  <a href="#install"><img src="https://img.shields.io/badge/Install-npx_skills_add-d7d7d0?style=for-the-badge&labelColor=1b1b19&logo=npm&logoColor=white" alt="Install with npx"></a>
+  <a href="#instalación"><img src="https://img.shields.io/badge/Install-npx_skills_add-d7d7d0?style=for-the-badge&labelColor=1b1b19&logo=npm&logoColor=white" alt="Instalar con npx"></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#gallery">Gallery</a> ·
-  <a href="#what-it-makes">What it makes</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#examples">Examples</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#limits">Limits</a>
+  <a href="#inicio-rápido">Inicio rápido</a> ·
+  <a href="#galería">Galería</a> ·
+  <a href="#qué-genera">Qué genera</a> ·
+  <a href="#instalación">Instalación</a> ·
+  <a href="#uso">Uso</a> ·
+  <a href="#ejemplos">Ejemplos</a> ·
+  <a href="#cómo-funciona">Cómo funciona</a> ·
+  <a href="#límites">Límites</a>
 </p>
 
 <p align="center">
-  <img src=".github/assets/raptor-engine-firing.webp" width="640" alt="An isometric drawing of a Raptor 2 rocket engine hanging in a test stand, firing: a red exhaust plume, drawn by a WebGL shader, pours onto the stand's base plate. The card reads Fig 1, Raptor 2 test stand, Pc 300 bar, 230 tf.">
+  <img src=".github/assets/raptor-engine-firing.webp" width="640" alt="Dibujo isométrico de un motor cohete Raptor 2 colgado en un banco de pruebas, encendido: una pluma de escape roja, dibujada con un shader WebGL, cae sobre la placa base del banco. La tarjeta dice Fig 1, banco de pruebas Raptor 2, Pc 300 bar, 230 tf.">
 </p>
 
-<p align="center"><sub><code>examples/raptor-engine</code>, light theme, firing. The engine and stand are SVG; the plume is a WebGL shader in the same isometric camera.</sub></p>
+<p align="center"><sub><code>examples/raptor-engine</code>, tema claro, encendido. El motor y el banco son SVG; la pluma es un shader WebGL en la misma cámara isométrica.</sub></p>
 
 ---
 
-Ask Claude for a figure that explains a technical idea, and Anatomy has it invent a physical thing whose working *is* the concept. A cache key that skips work when nothing changed becomes a pin-tumbler lock that only turns when every pin matches. One GPU context serving many canvases becomes a gantry plotter whose single print head visits 16 wells.
+Pídele a Claude una figura que explique una idea técnica y Anatomy hace que invente una cosa física cuyo funcionamiento *es* el concepto. Una clave de caché que se salta el trabajo cuando nada cambió se convierte en una cerradura de pines que solo gira cuando todos los pines coinciden. Un solo contexto de GPU que atiende muchos canvas se convierte en un plotter de pórtico cuyo único cabezal de impresión visita 16 pocillos.
 
-Then Claude builds that thing out of dozens of small, solid, shaded parts, puts it in a framed card with a title, a hint and a live readout, makes it move calmly under the pointer and the keyboard, and checks its own work by zooming in on every joint. Every number the figure shows comes from the same small model that moves its parts.
+Después Claude construye esa cosa con decenas de piezas sólidas, pequeñas y sombreadas, la pone en una tarjeta enmarcada con título, pista y lectura en vivo, hace que se mueva con calma bajo el puntero y el teclado, y revisa su propio trabajo haciendo zoom en cada unión. Cada número que muestra la figura sale del mismo modelo pequeño que mueve sus piezas.
 
-## Quick start
+## Inicio rápido
 
 ```sh
 npx skills add wheresryan22/anatomy -g
 ```
 
-The CLI asks which agents to set up (Claude Code, Antigravity, OpenCode, Codex, MiniMax Code). To skip the question, add `-a claude-code`, `-a antigravity`, `-a opencode`, `-a codex`, or `-a minimax-code`.
+La CLI pregunta qué agentes configurar (Claude Code, Antigravity, OpenCode, Codex, MiniMax Code). Para saltarte la pregunta, agrega `-a claude-code`, `-a antigravity`, `-a opencode`, `-a codex` o `-a minimax-code`.
 
-Then, in Claude Code:
+Luego, en Claude Code:
 
 ```text
 /anatomy explain how a token bucket rate limiter works, interactive
 ```
 
-For Antigravity, OpenCode, Codex, or MiniMax Code, target that agent: `-a antigravity`, `-a opencode`, `-a codex`, or `-a minimax-code`. Antigravity, OpenCode and MiniMax Code take the same `/anatomy` command; in Codex, type `$anatomy`.
+Para Antigravity, OpenCode, Codex o MiniMax Code, apunta a ese agente: `-a antigravity`, `-a opencode`, `-a codex` o `-a minimax-code`. Antigravity, OpenCode y MiniMax Code aceptan el mismo comando `/anatomy`; en Codex escribe `$anatomy`.
 
-That's it. No API keys and nothing to `npm install`: the kit uses only Node's built-in modules.
+Eso es todo. Sin claves de API y nada que `npm install`: el kit usa solo módulos integrados de Node.
 
-## Gallery
+## Galería
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/raptor-engine-apart.webp" alt="The Raptor 2 engine taken apart in its test stand: its assemblies, pipes and harness hang apart from each other between the posts of the stand."></td>
-    <td width="50%"><img src=".github/assets/ripple-tank.webp" alt="A school ripple tank on four tall legs, with a lamp on an arm above it. Two dippers on a vibrating bar make interfering waves, and their caustics are projected onto the paper screen under the tank."></td>
+    <td width="50%"><img src=".github/assets/raptor-engine-apart.webp" alt="El motor Raptor 2 desarmado en su banco de pruebas: sus ensambles, tuberías y arnés quedan separados entre los postes del banco."></td>
+    <td width="50%"><img src=".github/assets/ripple-tank.webp" alt="Un tanque de ondas escolar sobre cuatro patas altas, con una lámpara en un brazo por encima. Dos agitadores sobre una barra vibrante generan ondas que interfieren, y sus cáusticas se proyectan sobre la pantalla de papel bajo el tanque."></td>
   </tr>
   <tr>
-    <td><sub><b>raptor-engine</b>: hover to take it apart into 11 assemblies. An audit proves that no pipe passes through anything, at rest, apart and in every frame between.</sub></td>
-    <td><sub><b>ripple-tank</b>: SVG apparatus over two WebGL layers (lamp light and caustics on the paper, reflections in the water) driven by a dispersion and optics model.</sub></td>
+    <td><sub><b>raptor-engine</b>: pasa el puntero para desarmarlo en 11 ensambles. Una auditoría demuestra que ninguna tubería atraviesa nada, en reposo, desarmado y en cada cuadro intermedio.</sub></td>
+    <td><sub><b>ripple-tank</b>: aparato en SVG sobre dos capas WebGL (luz de la lámpara y cáusticas sobre el papel, reflejos en el agua), manejadas por un modelo de dispersión y óptica.</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/assets/turning-dial.webp" alt="A combination dial on a raised door plate. A small gold and chrome robot hand lies on the dial and turns with it; a green light glows under one fingertip."></td>
-    <td><img src=".github/assets/dial-indicator.webp" alt="A dial indicator gauge on a stand above a base plate with a ruler strip. Its plunger rests on one of three gauge blocks on a sliding carriage."></td>
+    <td><img src=".github/assets/turning-dial.webp" alt="Un dial de combinación sobre una placa de puerta elevada. Una pequeña mano robótica de oro y cromo descansa sobre el dial y gira con él; una luz verde brilla bajo una yema del dedo."></td>
+    <td><img src=".github/assets/dial-indicator.webp" alt="Un indicador de carátula sobre un soporte por encima de una placa base con una regla. Su palpador se apoya en uno de tres bloques patrón sobre un carro deslizante."></td>
   </tr>
   <tr>
-    <td><sub><b>turning-dial</b>: the 3D mode (beta). About 90 parts are re-projected and re-shaded every frame as you drag the dial.</sub></td>
-    <td><sub><b>dial-indicator</b>: the smallest example, about 300 lines. Hover to slide the carriage; the needle reads each block.</sub></td>
+    <td><sub><b>turning-dial</b>: el modo 3D (beta). Unas 90 piezas se reproyectan y se vuelven a sombrear en cada cuadro mientras arrastras el dial.</sub></td>
+    <td><sub><b>dial-indicator</b>: el ejemplo más pequeño, unas 300 líneas. Pasa el puntero para deslizar el carro; la aguja lee cada bloque.</sub></td>
   </tr>
 </table>
 
-Every screenshot is the light theme of a page in [`examples/`](examples), captured with the skill's own [`scripts/capture.mjs`](scripts/capture.mjs) and [`scripts/drive.mjs`](scripts/drive.mjs). The built pages are committed: open any `.html` in `examples/` to try it.
+Todas las capturas son del tema claro de una página en [`examples/`](examples), tomadas con el propio [`scripts/capture.mjs`](scripts/capture.mjs) y [`scripts/drive.mjs`](scripts/drive.mjs) de la skill. Las páginas ya compiladas están en el repositorio: abre cualquier `.html` de `examples/` para probarlo.
 
-## What it makes
+## Qué genera
 
-Three kinds of figure. All three share one kit, one camera and one set of craft rules.
+Tres tipos de figura. Los tres comparten un mismo kit, una misma cámara y un mismo conjunto de reglas de oficio.
 
-| Kind | What it is | Example |
+| Tipo | Qué es | Ejemplo |
 |---|---|---|
-| **SVG** | The core. Solid isometric parts with four-tone shading, painted back to front, in a card with a live readout and eased motion. It ships as a standalone HTML page, a lone `.svg` file with its styles embedded, or React/Next.js components. | `dial-indicator`, `desk-computer`, `arcade-cabinet`, `test-rig` |
-| **SVG + WebGL** | For what lines can't draw: fire, exhaust, water, caustics, lamp light, glow, steam. The shader runs in a canvas between a back and a front SVG, in the figure's own isometric camera, so it sits inside the drawing. The SVG still reads without WebGL. | `raptor-engine`, `ripple-tank` |
-| **3D** <sup>beta</sup> | Parts that turn in true 3D: a dial or turntable that spins, fingers that flex, a piece that breaks off and falls. The moving parts are re-projected and re-shaded by the kit's own rules every frame; the rest of the figure stays static art. | `turning-dial` |
+| **SVG** | El núcleo. Piezas isométricas sólidas con sombreado de cuatro tonos, pintadas de atrás hacia adelante, en una tarjeta con lectura en vivo y movimiento suavizado. Se entrega como página HTML autónoma, como archivo `.svg` suelto con sus estilos embebidos, o como componentes de React/Next.js. | `dial-indicator`, `desk-computer`, `arcade-cabinet`, `test-rig` |
+| **SVG + WebGL** | Para lo que las líneas no pueden dibujar: fuego, escape, agua, cáusticas, luz de lámpara, brillo, vapor. El shader corre en un canvas entre un SVG trasero y uno delantero, en la propia cámara isométrica de la figura, así que queda dentro del dibujo. El SVG se sigue leyendo sin WebGL. | `raptor-engine`, `ripple-tank` |
+| **3D** <sup>beta</sup> | Piezas que giran en 3D real: un dial o un plato giratorio que da vueltas, dedos que se flexionan, una pieza que se desprende y cae. Las piezas móviles se reproyectan y se vuelven a sombrear con las reglas del kit en cada cuadro; el resto de la figura queda como arte estático. | `turning-dial` |
 
-Each figure is light or dark. Light is the theme the skill designs for first, shaders included.
+Cada figura es clara u oscura. Claro es el tema para el que la skill diseña primero, shaders incluidos.
 
-### OVA: the figure as a learning object
+### OVA: la figura como objeto de aprendizaje
 
-Ask for an OVA (objeto virtual de aprendizaje), a learning object or something to upload to Moodle, and the skill wraps a finished figure in a teaching page: objetivos, the interactive figure, 2–4 content sections, an activity done with the figure's own controls, and a 3–5 question autoevaluación with feedback on every option. The page finds the LMS API on its own and reports score, status and interactions; `scripts/ova.mjs` writes the SCORM 1.2 manifest with its LOM metadata and a zip the LMS imports.
+Pide un OVA (objeto virtual de aprendizaje), un learning object o algo para subir a Moodle, y la skill envuelve una figura terminada en una página didáctica: objetivos, la figura interactiva, 2–4 secciones de contenido, una actividad hecha con los propios controles de la figura y una autoevaluación de 3–5 preguntas con retroalimentación en cada opción. La página encuentra sola la API del LMS y reporta puntaje, estado e interacciones; `scripts/ova.mjs` escribe el manifiesto SCORM 1.2 con sus metadatos LOM y un zip que el LMS importa.
 
 ```js
 const html = ovaPage({ meta, plate: figure.body, script: figure.script, intro, objectives, sections, activity, quiz });
 writeOva({ dir: "ova", meta, files: [{ name: "index.html", content: html }] });
 ```
 
-`examples/ova-dial-indicator/` is a complete Spanish OVA around the dial indicator, and `references/ova.md` has the rules.
+`examples/ova-dial-indicator/` es un OVA completo en español sobre el indicador de carátula, y `references/ova.md` tiene las reglas.
 
-## Install
+## Instalación
 
-Anatomy is a standard [Agent Skill](https://agentskills.io): a folder with a `SKILL.md` at its root. This repository is that folder. Pick one way in:
+Anatomy es una [Agent Skill](https://agentskills.io) estándar: una carpeta con un `SKILL.md` en la raíz. Este repositorio es esa carpeta. Elige una forma de entrada:
 
-| | Command | Installs to |
+| | Comando | Se instala en |
 |---|---|---|
-| **skills CLI**, for you (Claude Code) | `npx skills add wheresryan22/anatomy -g -a claude-code` | `~/.claude/skills/anatomy` |
-| **skills CLI**, for you (Antigravity) | `npx skills add wheresryan22/anatomy -g -a antigravity` | `~/.gemini/antigravity/skills/anatomy` |
-| **skills CLI**, for you (OpenCode) | `npx skills add wheresryan22/anatomy -g -a opencode` | `~/.config/opencode/skills/anatomy` |
-| **skills CLI**, for you (Codex) | `npx skills add wheresryan22/anatomy -g -a codex` | `~/.agents/skills/anatomy` |
-| **skills CLI**, for you (MiniMax Code) | `npx skills add wheresryan22/anatomy -g -a minimax-code` | `~/.minimax/skills/anatomy` |
-| **skills CLI**, for one project | `npx skills add wheresryan22/anatomy` | `.claude/skills/anatomy` for Claude Code, `.agents/skills/anatomy` for Antigravity, OpenCode and Codex, `.minimax/skills/anatomy` for MiniMax Code |
-| **git**, for you (Claude Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.claude/skills/anatomy` | `~/.claude/skills/anatomy` |
-| **git**, for you (Antigravity) | `git clone https://github.com/wheresryan22/anatomy.git ~/.gemini/antigravity/skills/anatomy` | `~/.gemini/antigravity/skills/anatomy` |
-| **git**, for you (OpenCode) | `git clone https://github.com/wheresryan22/anatomy.git ~/.config/opencode/skills/anatomy` | `~/.config/opencode/skills/anatomy` |
-| **git**, for you (Codex) | `git clone https://github.com/wheresryan22/anatomy.git ~/.agents/skills/anatomy` | `~/.agents/skills/anatomy` |
-| **git**, for you (MiniMax Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.minimax/skills/anatomy` | `~/.minimax/skills/anatomy` |
-| **git**, for one project | `git clone https://github.com/wheresryan22/anatomy.git .claude/skills/anatomy` | `.claude/skills/anatomy` (Claude Code and OpenCode) or `.agents/skills/anatomy` (Antigravity, OpenCode, Codex and MiniMax Code) |
-| **Download**, no git | see below | any of the folders above |
+| **CLI de skills**, para ti (Claude Code) | `npx skills add wheresryan22/anatomy -g -a claude-code` | `~/.claude/skills/anatomy` |
+| **CLI de skills**, para ti (Antigravity) | `npx skills add wheresryan22/anatomy -g -a antigravity` | `~/.gemini/antigravity/skills/anatomy` |
+| **CLI de skills**, para ti (OpenCode) | `npx skills add wheresryan22/anatomy -g -a opencode` | `~/.config/opencode/skills/anatomy` |
+| **CLI de skills**, para ti (Codex) | `npx skills add wheresryan22/anatomy -g -a codex` | `~/.agents/skills/anatomy` |
+| **CLI de skills**, para ti (MiniMax Code) | `npx skills add wheresryan22/anatomy -g -a minimax-code` | `~/.minimax/skills/anatomy` |
+| **CLI de skills**, para un proyecto | `npx skills add wheresryan22/anatomy` | `.claude/skills/anatomy` para Claude Code, `.agents/skills/anatomy` para Antigravity, OpenCode y Codex, `.minimax/skills/anatomy` para MiniMax Code |
+| **git**, para ti (Claude Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.claude/skills/anatomy` | `~/.claude/skills/anatomy` |
+| **git**, para ti (Antigravity) | `git clone https://github.com/wheresryan22/anatomy.git ~/.gemini/antigravity/skills/anatomy` | `~/.gemini/antigravity/skills/anatomy` |
+| **git**, para ti (OpenCode) | `git clone https://github.com/wheresryan22/anatomy.git ~/.config/opencode/skills/anatomy` | `~/.config/opencode/skills/anatomy` |
+| **git**, para ti (Codex) | `git clone https://github.com/wheresryan22/anatomy.git ~/.agents/skills/anatomy` | `~/.agents/skills/anatomy` |
+| **git**, para ti (MiniMax Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.minimax/skills/anatomy` | `~/.minimax/skills/anatomy` |
+| **git**, para un proyecto | `git clone https://github.com/wheresryan22/anatomy.git .claude/skills/anatomy` | `.claude/skills/anatomy` (Claude Code y OpenCode) o `.agents/skills/anatomy` (Antigravity, OpenCode, Codex y MiniMax Code) |
+| **Descarga**, sin git | ver abajo | cualquiera de las carpetas de arriba |
 
 <details>
-<summary><b>With the skills CLI</b></summary>
+<summary><b>Con la CLI de skills</b></summary>
 
 <br>
 
-The [`skills`](https://github.com/vercel-labs/skills) CLI finds the `SKILL.md` at the root of this repository and installs it as `anatomy`. By default it installs into the current project and asks which agents to set up. `-g` installs it for your user, and `-a claude-code` sets up Claude Code only. Use `-a antigravity`, `-a opencode`, `-a codex` or `-a minimax-code` for Antigravity, OpenCode, Codex or MiniMax Code only.
+La CLI de [`skills`](https://github.com/vercel-labs/skills) encuentra el `SKILL.md` en la raíz de este repositorio y lo instala como `anatomy`. Por defecto se instala en el proyecto actual y pregunta qué agentes configurar. `-g` la instala para tu usuario y `-a claude-code` configura solo Claude Code. Usa `-a antigravity`, `-a opencode`, `-a codex` o `-a minimax-code` para configurar solo Antigravity, OpenCode, Codex o MiniMax Code.
 
-The CLI copies the whole repository, examples included (about 10 MB). It needs a recent Node.js: version 1.7.1 of the CLI asks for 22.20 or later.
+La CLI copia todo el repositorio, ejemplos incluidos (unos 10 MB). Necesita un Node.js reciente: la versión 1.7.1 de la CLI pide 22.20 o superior.
 
 </details>
 
 <details>
-<summary><b>With git</b></summary>
+<summary><b>Con git</b></summary>
 
 <br>
 
-Clone the repository into one of the skill folders, so that `SKILL.md` ends up at `<skills folder>/anatomy/SKILL.md`. For Claude Code use `~/.claude/skills/anatomy` or `.claude/skills/anatomy`. For Antigravity use `~/.gemini/antigravity/skills/anatomy` or `.agents/skills/anatomy`. For OpenCode use `~/.config/opencode/skills/anatomy` or `.opencode/skills/anatomy`; OpenCode also reads the Claude Code and `.agents` folders. For Codex use `~/.agents/skills/anatomy` or `.agents/skills/anatomy`. For MiniMax Code use `~/.minimax/skills/anatomy` (or `$MINIMAX_DATA_DIR/skills/anatomy` if you moved its data folder) or `.minimax/skills/anatomy`; MiniMax Code also reads the Claude Code, Codex and `.agents` folders. For a project install, commit the folder so your team gets it too. To update later, `git pull` inside that folder.
+Clona el repositorio dentro de una de las carpetas de skills, de modo que `SKILL.md` quede en `<carpeta de skills>/anatomy/SKILL.md`. Para Claude Code usa `~/.claude/skills/anatomy` o `.claude/skills/anatomy`. Para Antigravity usa `~/.gemini/antigravity/skills/anatomy` o `.agents/skills/anatomy`. Para OpenCode usa `~/.config/opencode/skills/anatomy` o `.opencode/skills/anatomy`; OpenCode también lee las carpetas de Claude Code y `.agents`. Para Codex usa `~/.agents/skills/anatomy` o `.agents/skills/anatomy`. Para MiniMax Code usa `~/.minimax/skills/anatomy` (o `$MINIMAX_DATA_DIR/skills/anatomy` si moviste su carpeta de datos) o `.minimax/skills/anatomy`; MiniMax Code también lee las carpetas de Claude Code, Codex y `.agents`. En una instalación por proyecto, commitea la carpeta para que tu equipo también la tenga. Para actualizar más adelante, haz `git pull` dentro de esa carpeta.
 
 </details>
 
 <details>
-<summary><b>Download, without git</b></summary>
+<summary><b>Descarga, sin git</b></summary>
 
 <br>
 
-[Download the ZIP](https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip), unpack it, rename the folder from `anatomy-main` to `anatomy`, and move it into `~/.claude/skills/` (Claude Code), `~/.gemini/antigravity/skills/` (Antigravity), `~/.config/opencode/skills/` (OpenCode), `~/.agents/skills/` (Codex) or `~/.minimax/skills/` (MiniMax Code).
+[Descarga el ZIP](https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip), descomprímelo, renombra la carpeta de `anatomy-main` a `anatomy` y muévela a `~/.claude/skills/` (Claude Code), `~/.gemini/antigravity/skills/` (Antigravity), `~/.config/opencode/skills/` (OpenCode), `~/.agents/skills/` (Codex) o `~/.minimax/skills/` (MiniMax Code).
 
-Or in one line on macOS or Linux:
+O en una línea, en macOS o Linux:
 
 ```sh
 mkdir -p ~/.claude/skills/anatomy && curl -L https://github.com/wheresryan22/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.claude/skills/anatomy
 ```
 
-For Antigravity, OpenCode, Codex or MiniMax Code, put the same files in `~/.gemini/antigravity/skills/anatomy`, `~/.config/opencode/skills/anatomy`, `~/.agents/skills/anatomy` or `~/.minimax/skills/anatomy`:
+Para Antigravity, OpenCode, Codex o MiniMax Code, pon los mismos archivos en `~/.gemini/antigravity/skills/anatomy`, `~/.config/opencode/skills/anatomy`, `~/.agents/skills/anatomy` o `~/.minimax/skills/anatomy`:
 
 ```sh
 mkdir -p ~/.gemini/antigravity/skills/anatomy && curl -L https://github.com/wheresryan22/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.gemini/antigravity/skills/anatomy
@@ -171,17 +171,17 @@ mkdir -p ~/.config/opencode/skills/anatomy && curl -L https://github.com/wheresr
 
 </details>
 
-Claude Code picks up new skills in a running session. If the `skills` folder itself did not exist when the session started, run `/reload-skills`. Antigravity and OpenCode list it as `/anatomy` in their chat; restart if it does not show. Codex lists it under `/skills` and runs it with `$anatomy`; restart Codex if it does not show. MiniMax Code lists it as `/anatomy`; restart `mcode` if it does not show.
+Claude Code detecta las skills nuevas en una sesión abierta. Si la carpeta `skills` no existía cuando empezó la sesión, ejecuta `/reload-skills`. Antigravity y OpenCode la listan como `/anatomy` en su chat; reinicia si no aparece. Codex la lista en `/skills` y la ejecuta con `$anatomy`; reinicia Codex si no aparece. MiniMax Code la lista como `/anatomy`; reinicia `mcode` si no aparece.
 
 <details>
-<summary><b>Codex: if the browser checks are blocked</b></summary>
+<summary><b>Codex: si los checks de navegador están bloqueados</b></summary>
 
 <br>
 
-The skill checks its own figures by starting headless Chrome, which writes a temporary profile and talks to it over a local port. Codex runs commands in a sandbox, and that sandbox may stop Chrome. The figure is still built; only its checks fail. In order of preference:
+La skill revisa sus propias figuras levantando Chrome headless, que escribe un perfil temporal y se comunica con él por un puerto local. Codex ejecuta los comandos en un sandbox, y ese sandbox puede frenar Chrome. La figura se construye igual; solo fallan sus checks. En orden de preferencia:
 
-1. When Codex asks to run a check outside the sandbox, approve it for that command. This needs the default `approval_policy = "on-request"`.
-2. Or allow it once in `~/.codex/config.toml`:
+1. Cuando Codex pida ejecutar un check fuera del sandbox, apruébalo para ese comando. Esto requiere el `approval_policy = "on-request"` por defecto.
+2. O permítelo una vez en `~/.codex/config.toml`:
 
    ```toml
    approval_policy = "on-request"
@@ -192,25 +192,25 @@ The skill checks its own figures by starting headless Chrome, which writes a tem
    writable_roots = ["/tmp"]
    ```
 
-   Newer Codex releases may name these settings differently; check the config reference for your version.
-3. Or run the check yourself in a normal terminal, for example `node scripts/capture.mjs page.html --out shots/page.png`.
+   Las versiones más nuevas de Codex pueden nombrar estas opciones de otra forma; revisa la referencia de configuración de tu versión.
+3. O ejecuta tú mismo el check en una terminal normal, por ejemplo `node scripts/capture.mjs page.html --out shots/page.png`.
 
-Starting Codex with `--sandbox danger-full-access` also works, but it lifts every limit for that session, so keep it for projects you trust.
+Iniciar Codex con `--sandbox danger-full-access` también funciona, pero levanta todos los límites de esa sesión, así que resérvalo para proyectos en los que confías.
 
 </details>
 
-## Usage
+## Uso
 
-Type `/anatomy` (in Codex, `$anatomy`) and say what the figure should explain:
+Escribe `/anatomy` (en Codex, `$anatomy`) y di qué debería explicar la figura:
 
 ```text
 /anatomy explain how a token bucket rate limiter works, interactive
 ```
 
-You don't have to name the skill. Claude also loads it when you ask for an isometric illustration, an explanatory figure for docs, a blog post or a landing page, or an interactive explainer. Antigravity, OpenCode, Codex and MiniMax Code do the same.
+No hace falta nombrar la skill. Claude también la carga cuando pides una ilustración isométrica, una figura explicativa para documentación, un blog post o una landing page, o un explicador interactivo. Antigravity, OpenCode, Codex y MiniMax Code hacen lo mismo.
 
 <details>
-<summary><b>More prompts</b>, from the skill's <a href="evals/evals.json">evals</a></summary>
+<summary><b>Más prompts</b>, tomados de los <a href="evals/evals.json">evals</a> de la skill</summary>
 
 <br>
 
@@ -232,112 +232,114 @@ You don't have to name the skill. Claude also loads it when you ask for an isome
 
 </details>
 
-Three habits get the best figures:
+Tres hábitos consiguen las mejores figuras:
 
-1. **Name the idea, not the drawing.** Say what it should explain and give the real numbers (sizes, counts, rates, thresholds). Anatomy invents the object; that is most of the work, and it does it better than a description of boxes and arrows.
-2. **Or name the object.** If you already know the machine you want (an espresso machine, a Bunsen burner, a lock), say so, and say what should move.
-3. **Say where it will live.** A standalone HTML page, a lone SVG file, or a React/Next.js component; light or dark. The build differs for each.
+1. **Nombra la idea, no el dibujo.** Di qué debería explicar y da los números reales (tamaños, cantidades, tasas, umbrales). Anatomy inventa el objeto; eso es la mayor parte del trabajo, y lo hace mejor que una descripción de cajas y flechas.
+2. **O nombra el objeto.** Si ya sabes qué máquina quieres (una máquina de espresso, un mechero Bunsen, una cerradura), dilo, y di qué debería moverse.
+3. **Di dónde va a vivir.** Una página HTML autónoma, un archivo SVG suelto o un componente de React/Next.js; claro u oscuro. El build cambia en cada caso.
 
-A figure arrives as source you own: a Node build script and the page it writes, or, for React, geometry modules, a server component for the static art and one client component for the motion. The kit comes with it.
+Una figura llega como código fuente que es tuyo: un script de build de Node y la página que escribe o, en React, módulos de geometría, un componente de servidor para el arte estático y un componente de cliente para el movimiento. El kit va incluido.
 
-## Examples
+## Ejemplos
 
-Each framework-free example has a Node build script that writes standalone pages next to itself. Add `--light` for the light theme.
+Cada ejemplo sin framework tiene un script de build de Node que escribe páginas autónomas junto a él. Agrega `--light` para el tema claro.
 
-| Example | What it shows | Build |
+| Ejemplo | Qué muestra | Build |
 |---|---|---|
-| [`dial-indicator`](examples/dial-indicator) | A dial gauge on a stand over a carriage of gauge blocks. The smallest example, about 300 lines. | `node examples/dial-indicator/build.mjs` |
-| [`desk-computer`](examples/desk-computer) | A 1984-style desk computer with a keyboard you can type on. The typed line appears on a CRT drawn in the plane of the case front, and switching it off collapses the picture to a line and a dot. About 85 solids. | `node examples/desk-computer/build.mjs` |
-| [`arcade-cabinet`](examples/arcade-cabinet) | An upright arcade cabinet with its side panel off. Drop a quarter: it rolls down the coin chute past the coin-switch wire into the cash box, a pulse runs along the cable to the board, and the CRT warms up into an attract mode drawn in the plane of the tilted monitor. About 240 solids and 15 cables. | `node examples/arcade-cabinet/build.mjs` |
-| [`raptor-engine`](examples/raptor-engine) | A Raptor 2 engine in a test stand. It comes apart into 11 assemblies, and a WebGL plume, shock, splash and steam render between the back and front SVG. The reference for dense pipework, smooth shading, fades and the audit. The build takes a few minutes. | `node examples/raptor-engine/build.mjs` |
-| [`ripple-tank`](examples/ripple-tank) | A school ripple tank on tall legs over a paper screen, seen from 44° up. Two WebGL layers are registered to the isometric planes and driven by a pure model in `model.mjs`. | `node examples/ripple-tank/build.mjs` |
-| [`test-rig`](examples/test-rig) | A production figure from a React/Next.js site: a glass button on a spring-mounted carriage, a finger probe on a rail, and a dial gauge reading the lean. 53 solids. No build script: copy it into a React app. | none |
-| [`spot-plate`](examples/spot-plate) | A second figure from the same site: six pairs of glass drops on a spot plate that run together into one piece of glass as a fan of feeler blades opens. Each pair is drawn from one distance field. No build script: copy it into a React app. | none |
-| [`turning-dial`](examples/turning-dial) | The 3D mode: a combination dial that turns in true 3D with a small robot hand on it, a three-hinge finger that lifts, and a pod that breaks off as a free body. `stress.mjs` is a 380-part hand in a cluttered workshop, used to measure performance. | `node examples/turning-dial/build.mjs` |
+| [`dial-indicator`](examples/dial-indicator) | Un indicador de carátula sobre un soporte, encima de un carro con bloques patrón. El ejemplo más pequeño, unas 300 líneas. | `node examples/dial-indicator/build.mjs` |
+| [`ova-dial-indicator`](examples/ova-dial-indicator) | El OVA de ese mismo indicador: la figura dentro de una página de aprendizaje con objetivos, actividad y autoevaluación, empaquetada como SCORM 1.2. | `node examples/ova-dial-indicator/build.mjs` |
+| [`desk-computer`](examples/desk-computer) | Una computadora de escritorio estilo 1984 con un teclado en el que puedes escribir. La línea escrita aparece en un CRT dibujado en el plano del frente del gabinete, y apagarla colapsa la imagen en una línea y un punto. Unas 85 piezas sólidas. | `node examples/desk-computer/build.mjs` |
+| [`arcade-cabinet`](examples/arcade-cabinet) | Un gabinete arcade vertical con el panel lateral quitado. Suelta una moneda: rueda por el canal de monedas, pasa junto al cable del microinterruptor y cae en la caja recaudadora; un pulso corre por el cable hasta la placa y el CRT arranca en un modo attract dibujado en el plano del monitor inclinado. Unas 240 piezas sólidas y 15 cables. | `node examples/arcade-cabinet/build.mjs` |
+| [`raptor-engine`](examples/raptor-engine) | Un motor Raptor 2 en un banco de pruebas. Se desarma en 11 ensambles, y una pluma, una onda de choque, un salpicado y vapor WebGL se renderizan entre el SVG trasero y el delantero. La referencia para tuberías densas, sombreado suave, desvanecidos y la auditoría. El build tarda unos minutos. | `node examples/raptor-engine/build.mjs` |
+| [`ripple-tank`](examples/ripple-tank) | Un tanque de ondas escolar sobre patas altas, encima de una pantalla de papel, visto desde 44° hacia arriba. Dos capas WebGL se registran en los planos isométricos y las maneja un modelo puro en `model.mjs`. | `node examples/ripple-tank/build.mjs` |
+| [`test-rig`](examples/test-rig) | Una figura de producción de un sitio React/Next.js: un botón de vidrio sobre un carro con resortes, una sonda de dedo sobre un riel y un indicador de carátula que lee la inclinación. 53 piezas sólidas. Sin script de build: cópiala a una app React. | ninguna |
+| [`spot-plate`](examples/spot-plate) | Otra figura del mismo sitio: seis pares de gotas de vidrio sobre una placa de pocillos que se juntan en una sola pieza de vidrio a medida que se abre un abanico de láminas de galga. Cada par se dibuja a partir de un único campo de distancia. Sin script de build: cópiala a una app React. | ninguna |
+| [`turning-dial`](examples/turning-dial) | El modo 3D: un dial de combinación que gira en 3D real con una pequeña mano robótica encima, un dedo de tres bisagras que se levanta y una cápsula que se desprende como cuerpo libre. `stress.mjs` es una mano de 380 piezas en un taller desordenado, usada para medir rendimiento. | `node examples/turning-dial/build.mjs` |
 
-The Raptor and the arcade cabinet also print. `node scripts/print.mjs examples/raptor-engine/sheet.mjs --format all` writes three A4 PDFs from the built light page: a one-page poster, a one-page technical drawing and a two-page detailed explainer. Ask for a printable version of any figure and Anatomy writes its `sheet.mjs`; see [`references/print.md`](references/print.md).
+El Raptor y el gabinete arcade también se imprimen. `node scripts/print.mjs examples/raptor-engine/sheet.mjs --format all` escribe tres PDF A4 desde la página clara compilada: un póster de una página, un plano técnico de una página y un explicador detallado de dos páginas. Pide una versión imprimible de cualquier figura y Anatomy escribe su `sheet.mjs`; consulta [`references/print.md`](references/print.md).
 
-`node examples/raptor-engine/build.mjs --audit`, `node examples/arcade-cabinet/build.mjs --audit` and `node examples/turning-dial/build.mjs --light --audit` also run the geometry audit. The 3D audit is slow; see [`references/3d.md`](references/3d.md).
+`node examples/raptor-engine/build.mjs --audit`, `node examples/arcade-cabinet/build.mjs --audit` y `node examples/turning-dial/build.mjs --light --audit` también ejecutan la auditoría de geometría. La auditoría 3D es lenta; consulta [`references/3d.md`](references/3d.md).
 
-## How it works
+## Cómo funciona
 
-- **[`SKILL.md`](SKILL.md)** is what Claude reads. It sets the workflow: collect the true numbers first, invent the object, write a parts list, plan the world, build the geometry once with the kit, paint back to front, frame it, make it live, and then verify it like a critic. It also holds the craft rules in short form.
-- **[`kit/`](kit)** is the drawing library the figures are built from: the isometric camera, solids and a parts library (`iso-kit`), round parts on any axis (`lathe.mjs`), pipes and cables (`tube.mjs`), the WebGL layer (`gl.mjs`), the 3D runtime (`turn*.mjs`), and React components (`react/`). Apart from React for those components, it has no dependencies.
-- **[`references/`](references)** are the long-form guides Claude opens when it needs them: craft, the kit API, motion, React, verification, WebGL, a design walkthrough and the 3D mode.
-- **Verification.** [`kit/audit.mjs`](kit/audit.mjs) proves the geometry: nothing passes through anything, every end sits on a mount, and every overlap is drawn in depth order (`node build.mjs --audit`). In headless Chrome, [`scripts/capture.mjs`](scripts/capture.mjs) and [`scripts/drive.mjs`](scripts/drive.mjs) take screenshots, close-ups and slowed-down contact sheets, [`scripts/lines.mjs`](scripts/lines.mjs) fails any line that ends in mid-air, and [`scripts/turn-check.mjs`](scripts/turn-check.mjs) checks 3D figures. The skill tells Claude to read every PNG it makes.
+- **[`SKILL.md`](SKILL.md)** es lo que lee Claude. Fija el flujo de trabajo: reunir primero los números reales, inventar el objeto, escribir una lista de piezas, planear el mundo, construir la geometría una sola vez con el kit, pintar de atrás hacia adelante, enmarcar, darle vida y después verificarla como un crítico. También contiene las reglas de oficio en versión corta.
+- **[`kit/`](kit)** es la biblioteca de dibujo con la que se construyen las figuras: la cámara isométrica, los sólidos y una biblioteca de piezas (`iso-kit`), piezas redondas sobre cualquier eje (`lathe.mjs`), tuberías y cables (`tube.mjs`), la capa WebGL (`gl.mjs`), el runtime 3D (`turn*.mjs`) y componentes de React (`react/`). Salvo React para esos componentes, no tiene dependencias.
+- **[`references/`](references)** son las guías extensas que Claude abre cuando las necesita: oficio, la API del kit, movimiento, React, verificación, WebGL, un recorrido de diseño y el modo 3D.
+- **Verificación.** [`kit/audit.mjs`](kit/audit.mjs) demuestra la geometría: nada atraviesa nada, cada extremo se apoya en un montaje y cada superposición se dibuja en orden de profundidad (`node build.mjs --audit`). En Chrome headless, [`scripts/capture.mjs`](scripts/capture.mjs) y [`scripts/drive.mjs`](scripts/drive.mjs) toman capturas, acercamientos y hojas de contacto en cámara lenta, [`scripts/lines.mjs`](scripts/lines.mjs) falla cualquier línea que termine en el aire y [`scripts/turn-check.mjs`](scripts/turn-check.mjs) revisa las figuras 3D. La skill le indica a Claude que lea cada PNG que genera.
 
 <details>
-<summary><b>Repository layout</b></summary>
+<summary><b>Estructura del repositorio</b></summary>
 
 <br>
 
 ```text
 anatomy/
-├── SKILL.md                  the skill: workflow, setup and craft rules
-├── kit/                      the drawing library
-│   ├── iso-kit.ts            the core: camera, solids, parts, SVG renderer, card and page, CSS
-│   ├── iso-kit.mjs           the same core as plain ESM, for Node build scripts
-│   ├── iso.css               the kit's CSS, both themes
-│   ├── react/                draw.tsx (server-safe components), live.tsx (client hooks)
-│   ├── lathe.mjs             round parts on any axis
-│   ├── tube.mjs              pipes, tubes and cables
-│   ├── audit.mjs             the geometry audit
-│   ├── gl.mjs                the WebGL layer for shaders inside the drawing
-│   ├── turn.mjs              the 3D runtime (beta)
-│   ├── turn-build.mjs        the 3D builder
-│   ├── turn-audit.mjs        the 3D orbit audit
+├── SKILL.md                  la skill: flujo de trabajo, configuración y reglas de oficio
+├── kit/                      la biblioteca de dibujo
+│   ├── iso-kit.ts            el núcleo: cámara, sólidos, piezas, renderizador SVG, tarjeta y página, CSS
+│   ├── iso-kit.mjs           el mismo núcleo como ESM plano, para scripts de build de Node
+│   ├── iso.css               el CSS del kit, ambos temas
+│   ├── react/                draw.tsx (componentes seguros en servidor), live.tsx (hooks de cliente)
+│   ├── lathe.mjs             piezas redondas sobre cualquier eje
+│   ├── tube.mjs              tuberías, tubos y cables
+│   ├── audit.mjs             la auditoría de geometría
+│   ├── gl.mjs                la capa WebGL para shaders dentro del dibujo
+│   ├── turn.mjs              el runtime 3D (beta)
+│   ├── turn-build.mjs        el constructor 3D
+│   ├── turn-audit.mjs        la auditoría de órbita 3D
 │   └── turn-fixed.mjs, canvas-painter.mjs, gl-shared.mjs
-│                             experimental variants, not yet documented or used by the examples
-├── references/               long-form guides Claude reads as needed
+│                             variantes experimentales, aún no documentadas ni usadas por los ejemplos
+├── references/               guías extensas que Claude lee según las necesita
 │   ├── craft.md  kit.md  motion.md  react.md
 │   └── verify.md  webgl.md  walkthrough.md  3d.md
-├── scripts/                  headless Chrome checks and build helpers
-│   ├── capture.mjs           screenshots and close-ups
-│   ├── drive.mjs             scripted sessions and contact sheets
-│   ├── lines.mjs             the line-end check (with line-ends.mjs)
-│   ├── inline-kit.mjs        the kit as source, to inline into a standalone page
-│   ├── turn-check.mjs        3D checks in the browser (with turn-fidelity.mjs)
-│   └── turn-bench.mjs        3D timing in Node
-├── examples/                 eight complete figures, built pages committed
-├── evals/evals.json          test prompts and what a good answer contains
-└── .github/                  issue forms, PR template, CI, README images
+├── scripts/                  checks en Chrome headless y ayudas de build
+│   ├── capture.mjs           capturas y acercamientos
+│   ├── drive.mjs             sesiones con script y hojas de contacto
+│   ├── lines.mjs             el chequeo de extremos de línea (con line-ends.mjs)
+│   ├── ova.mjs               la página del OVA, el manifiesto SCORM 1.2 y el zip
+│   ├── inline-kit.mjs        el kit como fuente, para incrustar en una página autónoma
+│   ├── turn-check.mjs        checks 3D en el navegador (con turn-fidelity.mjs)
+│   └── turn-bench.mjs        medición de tiempos 3D en Node
+├── examples/                 las figuras completas, con las páginas compiladas commiteadas
+├── evals/evals.json          prompts de prueba y qué contiene una buena respuesta
+└── .github/                  formularios de issues, plantilla de PR, CI, imágenes del README
 ```
 
 </details>
 
-## Requirements
+## Requisitos
 
-| | Needed for | Notes |
+| | Se necesita para | Notas |
 |---|---|---|
-| **[Claude Code](https://code.claude.com/docs/en/overview)**, or [Antigravity](https://antigravity.google), [OpenCode](https://opencode.ai/docs/skills/), [Codex](https://developers.openai.com/codex/skills) or [MiniMax Code](https://github.com/MiniMax-AI/minimax-code) | everything | The skill is written for Claude Code and follows the open Agent Skills format, so Antigravity, OpenCode, Codex and MiniMax Code load it too. In Codex, the browser checks start Chrome; if its sandbox blocks that, allow it for those commands. |
-| **Node.js 20.10+** | builds, kit, checks | Built-in modules only: nothing to `npm install`. The examples were rebuilt byte for byte on Node 20.19 and 22.11. On Node 20 the browser scripts restart themselves with `--experimental-websocket`. |
-| **Chrome or Chromium** | the checks | `capture.mjs`, `drive.mjs`, `lines.mjs` and `turn-check.mjs` look in the usual places on macOS, Linux and Windows and in Playwright's cache. Set `CHROME_PATH` for any other binary. They run it headless with WebGL on. |
-| **React 18+** | React output only | `kit/react/`, `examples/test-rig/` and `examples/spot-plate/`. |
+| **[Claude Code](https://code.claude.com/docs/en/overview)**, o [Antigravity](https://antigravity.google), [OpenCode](https://opencode.ai/docs/skills/), [Codex](https://developers.openai.com/codex/skills) o [MiniMax Code](https://github.com/MiniMax-AI/minimax-code) | todo | La skill está escrita para Claude Code y sigue el formato abierto Agent Skills, así que Antigravity, OpenCode, Codex y MiniMax Code también la cargan. En Codex, los checks de navegador levantan Chrome; si su sandbox lo bloquea, permítelo para esos comandos. |
+| **Node.js 20.10+** | builds, kit, checks | Solo módulos integrados: nada de `npm install`. Los ejemplos se recompilaron byte a byte en Node 20.19 y 22.11. En Node 20 los scripts de navegador se reinician con `--experimental-websocket`. |
+| **Chrome o Chromium** | los checks | `capture.mjs`, `drive.mjs`, `lines.mjs` y `turn-check.mjs` buscan en las ubicaciones habituales de macOS, Linux y Windows y en la caché de Playwright. Configura `CHROME_PATH` para cualquier otro binario. Lo ejecutan headless con WebGL activado. |
+| **React 18+** | solo la salida React | `kit/react/`, `examples/test-rig/` y `examples/spot-plate/`. |
 
-## Limits
+## Límites
 
-- **It is not a chart library.** There are no axes, series or data plots. Numbers appear as a live readout driven by a model, and as the true sizes and counts of the parts.
-- **It draws machines, instruments, tools and furniture.** Not people or exact maps. An idea that has no mechanism to build will come out weaker.
-- **It is slow on purpose.** A figure takes a long session: the parts list, the geometry, the audit, and close-ups of every joint in both themes. The Raptor's build takes a few minutes, and a full 3D orbit audit takes 15 to 20 minutes for 30 parts.
-- **Shaders need WebGL.** Without it the SVG still reads, and under reduced motion every figure goes still.
+- **No es una librería de gráficos.** No hay ejes, series ni gráficos de datos. Los números aparecen como una lectura en vivo manejada por un modelo y como los tamaños y cantidades reales de las piezas.
+- **Dibuja máquinas, instrumentos, herramientas y muebles.** No personas ni mapas exactos. Una idea que no tiene un mecanismo que construir saldrá más débil.
+- **Es lenta a propósito.** Una figura toma una sesión larga: la lista de piezas, la geometría, la auditoría y acercamientos de cada unión en ambos temas. El build del Raptor tarda unos minutos y una auditoría de órbita 3D completa tarda de 15 a 20 minutos para 30 piezas.
+- **Los shaders necesitan WebGL.** Sin WebGL el SVG se sigue leyendo y, con movimiento reducido, todas las figuras se detienen.
 
 > [!NOTE]
-> **The 3D mode is beta.** It is proved on its example and one test figure, not yet on a production figure. A small 3D figure runs at 60 fps; the 380-part stress hand measured about 20 fps at 1440 px wide and 13 to 15 fps on a throttled phone profile, on a heavily loaded machine.
+> **El modo 3D es beta.** Está probado en su ejemplo y en una figura de prueba, aún no en una figura de producción. Una figura 3D pequeña corre a 60 fps; la mano de estrés de 380 piezas midió unos 20 fps a 1440 px de ancho y de 13 a 15 fps en un perfil de teléfono limitado, en una máquina muy cargada.
 
-## Share a figure
+## Comparte una figura
 
-Made something good? Ask your agent to *"publish this figure to the Anatomy community gallery"*. It asks for a title and your GitHub name, shows what it will send, and after your yes opens a pull request on [anatomy-community](https://github.com/wheresryan22/anatomy-community) for you: no git, no forking by hand. Or run `scripts/publish.mjs --submit` yourself. Without a terminal, use the gallery's **Submit a figure** form with a GitHub Gist.
+¿Hiciste algo bueno? Pídele a tu agente: *«publica esta figura en la galería de la comunidad de Anatomy»*. Te pide un título y tu nombre de GitHub, muestra lo que va a enviar y, después de tu sí, abre por ti un pull request en [anatomy-community](https://github.com/wheresryan22/anatomy-community): sin git y sin forks a mano. O ejecuta tú mismo `scripts/publish.mjs --submit`. Sin terminal, usa el formulario **Submit a figure** de la galería con un Gist de GitHub.
 
-## Contributing
+## Contribuir
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers building the examples, the checks, and the house rules a change has to keep (among them, no comments in code, and kit changes that leave every existing example byte-identical). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems as described in [SECURITY.md](SECURITY.md).
+Las issues y los pull requests son bienvenidos. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): cubre cómo compilar los ejemplos, los checks y las reglas de la casa que todo cambio debe mantener (entre ellas, nada de comentarios en el código y cambios al kit que dejen cada ejemplo existente byte a byte idéntico). Sigue el [Código de Conducta](CODE_OF_CONDUCT.md) y reporta los problemas de seguridad como se describe en [SECURITY.md](SECURITY.md).
 
-- [Report a bug](https://github.com/wheresryan22/anatomy/issues/new?template=bug_report.yml)
-- [Request a figure](https://github.com/wheresryan22/anatomy/issues/new?template=figure_request.yml)
+- [Reportar un bug](https://github.com/wheresryan22/anatomy/issues/new?template=bug_report.yml)
+- [Pedir una figura](https://github.com/wheresryan22/anatomy/issues/new?template=figure_request.yml)
 - [Changelog](CHANGELOG.md)
 
-## License
+## Licencia
 
 [MIT](LICENSE) © 2026 Ryan · [@wheresryan22](https://x.com/wheresryan22)
 
-<p align="center"><sub>If Anatomy drew something useful for you, a ⭐ helps other people find it.</sub></p>
+<p align="center"><sub>Si Anatomy dibujó algo útil para ti, una ⭐ ayuda a que otras personas lo encuentren.</sub></p>
