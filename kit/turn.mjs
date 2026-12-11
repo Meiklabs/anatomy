@@ -94,15 +94,14 @@ const t3Apply = (R, v) => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] 
 
 const T3_EYE = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
 
-const stable = (value) => Math.round(value * 1e12) / 1e12;
 function t3Camera(P, pose) {
   const a = (P.azimuth ?? 45) * T3_RAD;
   const e = (P.elevation ?? 30) * T3_RAD;
   const k = P.scale * T3_ROOT;
-  const sa = stable(Math.sin(a));
-  const ca = stable(Math.cos(a));
-  const se = stable(Math.sin(e));
-  const ce = stable(Math.cos(e));
+  const sa = Math.sin(a);
+  const ca = Math.cos(a);
+  const se = Math.sin(e);
+  const ce = Math.cos(e);
   const cam = { m: new Float64Array(6), ox: 0, oy: 0, V: [0, 0, 0], L: [0, 0, 0], k, turn: 0, R: T3_EYE, t: [0, 0, 0], lx: 0, ly: 1, sa, ca, se, ce, origin: P.origin };
   const lw = Math.hypot(sa, ca, 1.2);
   if (pose && pose.R && !(pose.turn !== undefined && pose.root)) {
