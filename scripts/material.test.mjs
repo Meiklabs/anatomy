@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ISO_CSS, solidSvg } from "../kit/iso-kit.mjs";
 
-const materials = ["leaf", "stem", "petal", "shell", "wood", "brass", "skin", "water"];
+const materials = ["leaf", "stem", "petal", "shell", "wood", "brass", "skin", "water", "scale"];
 const tones = ["--mat-fill", "--mat-s0", "--mat-s1", "--mat-s2", "--mat-s3", "--mat-top", "--mat-line"];
 
 const blockOf = (css, name) => {

@@ -77,6 +77,11 @@ jobs:
           node examples/copihue/build.mjs
           node examples/copihue/build.mjs --light
 
+      - name: Pejerrey
+        run: |
+          node examples/pejerrey/build.mjs
+          node examples/pejerrey/build.mjs --light
+
       - name: Committed pages are unchanged
         run: |
           git status --short

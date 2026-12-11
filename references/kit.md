@@ -65,6 +65,8 @@ What a `SolidPaths` contains:
 - `bevel`: optional.
 - `outline`: the silhouette.
 
+Which solid a part is, is separate from what it is made of: `solidSvg(paths, { material })` tags the group with `data-material`, and `ISO_CSS` resolves seven tones for it (`--mat-fill`, `--mat-s0..s3`, `--mat-top`, `--mat-line`). Shipped materials: `leaf`, `stem`, `petal`, `shell`, `wood`, `brass`, `skin`, `water`. Without a material the kit keeps its one paper ramp. `<Solid material="leaf" />` does the same in React.
+
 `solidSvg` and `<Solid>` paint them in that order.
 
 ## 4. Lines on faces
@@ -183,6 +185,13 @@ From `kit/react/live.tsx`, which is `"use client"`:
 | `stepsFor(radius, least = 16, most = 112, scale = 0)` | A facet count. With `scale` (screen px per unit, `scaleOf(P)`) it keeps every facet about 3 px long on screen; `disc`, `ringBand`, `solidOf`, `bandOfProfile` and `lathe` use that (32–160) when you pass no `steps`. Facets only set the tone fills: outlines, rims, creases and bevels are sampled from the true circle at about 1.5 px and end exactly where the faces turn away. |
 | `saddleOf(F, a, start, s1, P, { steps })` | A saddle pad: a cylinder of radius `a` along `F.a` from a curved host surface to a flat face at `s1`. `start(angle)` is where each generator leaves the host (find it by bisecting the host's `sdf`), or a number `R` for a host cylinder perpendicular to `F.a` (then `saddleStart(R, a, angle)` gives each generator's start). The fill is the union of its visible facets and face, the outline its two side generators, the visible part of the saddle curve and the face rim, so it meets the host along the true intersection. Seat flanges on it wherever a flat flange on a curved body would leave a rim gap. |
 | `prismOf(F, polygon, s0, s1, P)` and `stadium(r0, r1, offset)` | A prism of any convex `[x, y]` polygon in the frame's `u`, `v` plane, extruded along `F.a`, with facet tones, the hull as fill and outline, and creases only at sharp corners. `stadium` is the hull of two circles, for a gearbox plate joining a motor to an actuator. |
+| `loftPieces(rings, P, { caps = "ends" })` | A swept surface from rings of 3D points, all with the same length and winding. Returns one piece per span, sorted far to near, each `{ depth, paths }` ready for `solidSvg`: emit them in order so a bent limb paints band by band. Each side quad is shaded by its own normal, creases land where the surface turns, and the caps are filled when they face the viewer. `loft` joins every band into one `SolidPaths` for a straight body. |
+| `ribsAlong(F, s0, s1, radiusAt, count, P, { steps, fade, seams, least })` | A rib row that follows a radius that changes along the part, for a bell, a bud or a barrel. `ribsOf` calls it when `r` is a function. |
+| `limbRings(points, radii, { count, shape, smooth })` (`kit/organic.mjs`) | Rings along a polyline, with frames carried by parallel transport so they never twist; `smooth` runs a Catmull-Rom curve through the control points. |
+| `leafRings({ at, along, up, length, width, thickness, bend, curl, count, ring })` (`kit/organic.mjs`) | Rings for a leaf or a petal: a lens cross-section that tapers to nothing at both ends, `bend` lifts the tip and `curl` rolls the section. |
+| `ringAt(centre, u, v, rx, ry, count)` (`kit/organic.mjs`) | One ring, when you want to build the sweep yourself. |
+| `meld(host, child, meta)` (`kit/organic-audit.mjs`) | Declares an organic contact (a petal growing out of a receptacle) that the machine audit would forbid. |
+| `organicAudit(parts, { melds })` / `organicAuditOrExit(parts, options)` (`kit/organic-audit.mjs`) | Checks swept parts: equal ring lengths, no pinched interior ring, no stacked rings, capped ends unless declared open, monotone radius when asked, and every meld naming real parts. Use it instead of `audit.mjs` for lofted bodies, which it cannot represent. |
 | `sphereOf(centre, r, P, { steps = 48 })` | A ball with exact smooth tones: each tone region is the projected hull of a spherical cap, so it costs four small polygons instead of a turned profile. Use it for rod-end bearings, tee fittings and knobs. It is `seamless`. |
 | `silhouettePoints(profile, F, P, { samples = 72, slope, radius })` | The two side edges of `silhouetteOf` as 3D point lists, to record the outline's shape for the audit. |
 | `silhouetteOf(profile, F, P, { samples = 72, slope, radius })` | The two analytic side edges of the surface of revolution through `profile` (`[s, r]` points, linearly interpolated), as one path of two polylines: the points where the surface turns away from the viewer (`cos(θ − φ) = r′·aV/|V⊥|`). Use it to draw one continuous outline over a body built in bands. Where the surface faces the viewer head-on (`|c| > 1`) a sample is skipped. Pass the analytic `slope` (the same one the bands are shaded with) so the edge doesn't kink at every profile point. |
@@ -199,6 +208,8 @@ From `kit/react/live.tsx`, which is `"use client"`:
 | `dotsOf(F, s, r, count, P, { phase, slope, least = 0.08, all = false, fade })` | Screen points of a bolt circle on the visible side. Pass them to `dotsSvg`. Use `all: true` for a face you see head-on. A `least` well above 0 stops the circle in the middle of the surface; pass `fade: [0.04, 0.42]` instead and the dots carry a falling opacity. |
 | `fadeOf(value, [lo, hi])` | The smoothstep both fades use. |
 | `facingOf(F, angle, P, slope)` | How much a surface at that angle faces the viewer. Positive means visible. |
+
+**Sweeps and organisms.** `loftPieces` is how a shape that is neither a prism nor a body of revolution gets made: a limb, a leaf, a petal, a tail. Rings must all have the same point count and the same winding; `limbRings` and `leafRings` in `kit/organic.mjs` build them for you. A swept part is not modelled by `kit/audit.mjs`; use `organicAudit` instead, and declare where organs grow out of each other with `meld`. Read `references/organic.md` before drawing a plant or an animal.
 
 **Paths in 3D**, for pipes and cables.
 

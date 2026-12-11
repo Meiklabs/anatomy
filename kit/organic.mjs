@@ -77,6 +77,7 @@ export function leafRings({
   at,
   along,
   up = [0, 0, 1],
+  across: acrossGiven = null,
   length = 30,
   width = 6,
   thickness = 1.1,
@@ -94,8 +95,14 @@ export function leafRings({
     const t = from + ((to - from) * index) / (count - 1);
     const centre = add3(add3(at, mul3(forward, length * t)), mul3(lift, bend * t * t));
     const tangent = unit3(add3(mul3(forward, length), mul3(lift, 2 * bend * t)));
-    let across = unit3(cross3([0, 0, 1], tangent));
-    if (len3(across) < 1e-6) across = [1, 0, 0];
+    let across;
+    if (acrossGiven) {
+      const flat = sub3(acrossGiven, mul3(tangent, dot3(acrossGiven, tangent)));
+      across = len3(flat) < 1e-6 ? unit3(cross3([0, 0, 1], tangent)) : unit3(flat);
+    } else {
+      across = unit3(cross3([0, 0, 1], tangent));
+      if (len3(across) < 1e-6) across = [1, 0, 0];
+    }
     let normal = unit3(cross3(tangent, across));
     const roll = curl * t;
     if (roll) {

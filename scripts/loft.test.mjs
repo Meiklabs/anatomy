@@ -12,14 +12,15 @@ const ringAt = (centre, u, v, rx, ry, count, phase = 0) =>
     return G.add3(centre, G.add3(G.mul3(u, rx * Math.cos(angle)), G.mul3(v, ry * Math.sin(angle))));
   });
 
-test("a straight loft of one span draws the same silhouette as the prism", () => {
+test("a straight loft of one span draws the same faces as the prism", () => {
   const F = G.frameAlong([0, 0, 0], [0, 0, 1]);
   const square = [[-4, -3], [4, -3], [4, 3], [-4, 3]];
   const prism = G.prismOf(F, square, 0, 12, P);
   const rings = [0, 12].map((s) => square.map(([x, y]) => G.add3([0, 0, s], G.add3(G.mul3(F.u, x), G.mul3(F.v, y)))));
   const loft = G.loft(rings, P, { caps: "ends" });
-  assert.equal(loft.fill, prism.fill);
-  assert.ok(loft.shades.join("").length > 0);
+  const faces = (paths) => paths.shades.flatMap((d) => (d ? d.split("M").filter(Boolean).map((part) => `M${part}`) : [])).sort();
+  assert.deepEqual(faces(loft), faces(prism));
+  assert.ok(loft.fill.length > 0);
 });
 
 test("loftPieces returns one band per span, sorted far to near", () => {

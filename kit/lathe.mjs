@@ -1213,7 +1213,6 @@ export function loftPieces(rings, P, { caps = "ends" } = {}) {
       if (dot3(normal, V) <= 1e-6) continue;
       buckets[bandOf(dot3(normal, L))].push(pathOf(quad.map((point) => iso(point, P)), true));
     }
-    const hull = [A, B].flat().map((point) => iso(point, P));
     const creases = [];
     for (let j = 0; j < count; j += 1) {
       const previous = (j - 1 + count) % count;
@@ -1231,11 +1230,15 @@ export function loftPieces(rings, P, { caps = "ends" } = {}) {
       if (dot3(cap.normal, V) <= 1e-6) continue;
       buckets[bandOf(dot3(cap.normal, L))].push(pathOf(cap.ring.map((point) => iso(point, P)), true));
     }
+    // The fill is the visible faces themselves, not their hull: a hull bulges outside the surface at every band and
+    // leaves a paper stripe across a curved petal. Seams are closed by the material's own stroke (see `seamless`).
+    const faces = buckets.flat().join("");
     pieces.push({
       depth: dot3(middle, V),
       paths: {
-        fill: pathOf(hullOf(hull), true),
-        outline: pathOf(hullOf(hull), true),
+        fill: faces,
+        outline: "",
+        seamless: true,
         crease: creases.join(""),
         top: buckets[4].join(""),
         shades: buckets.slice(0, 4).map((list) => list.join("")),
@@ -1248,8 +1251,9 @@ export function loftPieces(rings, P, { caps = "ends" } = {}) {
 export function loft(rings, P, options = {}) {
   const pieces = loftPieces(rings, P, options);
   return {
-    fill: pieces[0].paths.fill,
-    outline: pieces[0].paths.outline,
+    fill: pieces.map((piece) => piece.paths.fill).join(""),
+    outline: "",
+    seamless: true,
     crease: pieces.map((piece) => piece.paths.crease).join(""),
     top: pieces.map((piece) => piece.paths.top).join(""),
     shades: [0, 1, 2, 3].map((shade) => pieces.map((piece) => piece.paths.shades[shade]).join("")),
