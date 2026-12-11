@@ -72,6 +72,11 @@ jobs:
       - name: OVA (dial indicator)
         run: node examples/ova-dial-indicator/build.mjs
 
+      - name: Copihue
+        run: |
+          node examples/copihue/build.mjs
+          node examples/copihue/build.mjs --light
+
       - name: Committed pages are unchanged
         run: |
           git status --short

@@ -247,6 +247,7 @@ Cada ejemplo sin framework tiene un script de build de Node que escribe páginas
 | Ejemplo | Qué muestra | Build |
 |---|---|---|
 | [`dial-indicator`](examples/dial-indicator) | Un indicador de carátula sobre un soporte, encima de un carro con bloques patrón. El ejemplo más pequeño, unas 300 líneas. | `node examples/dial-indicator/build.mjs` |
+| [`copihue`](examples/copihue) | Prueba orgánica: un copihue (Lapageria rosea) armado con cuerpos de revolución, prismas convexos y materiales tintados por CSS, sobre una base de exhibición. La flor se balancea como un péndulo de 18 cm. | `node examples/copihue/build.mjs` |
 | [`ova-dial-indicator`](examples/ova-dial-indicator) | El OVA de ese mismo indicador: la figura dentro de una página de aprendizaje con objetivos, actividad y autoevaluación, empaquetada como SCORM 1.2. | `node examples/ova-dial-indicator/build.mjs` |
 | [`desk-computer`](examples/desk-computer) | Una computadora de escritorio estilo 1984 con un teclado en el que puedes escribir. La línea escrita aparece en un CRT dibujado en el plano del frente del gabinete, y apagarla colapsa la imagen en una línea y un punto. Unas 85 piezas sólidas. | `node examples/desk-computer/build.mjs` |
 | [`arcade-cabinet`](examples/arcade-cabinet) | Un gabinete arcade vertical con el panel lateral quitado. Suelta una moneda: rueda por el canal de monedas, pasa junto al cable del microinterruptor y cae en la caja recaudadora; un pulso corre por el cable hasta la placa y el CRT arranca en un modo attract dibujado en el plano del monitor inclinado. Unas 240 piezas sólidas y 15 cables. | `node examples/arcade-cabinet/build.mjs` |
@@ -319,7 +320,7 @@ anatomy/
 ## Límites
 
 - **No es una librería de gráficos.** No hay ejes, series ni gráficos de datos. Los números aparecen como una lectura en vivo manejada por un modelo y como los tamaños y cantidades reales de las piezas.
-- **Dibuja máquinas, instrumentos, herramientas y muebles.** No personas ni mapas exactos. Una idea que no tiene un mecanismo que construir saldrá más débil.
+- **Dibuja máquinas, instrumentos, herramientas y muebles.** No personas ni mapas exactos. Una idea que no tiene un mecanismo que construir saldrá más débil. [`examples/copihue`](examples/copihue) muestra hasta dónde llega con una planta: cuerpos de revolución, prismas convexos y materiales tintados por CSS; sirve como modelo de exhibición, no como ilustración naturalista.
 - **Es lenta a propósito.** Una figura toma una sesión larga: la lista de piezas, la geometría, la auditoría y acercamientos de cada unión en ambos temas. El build del Raptor tarda unos minutos y una auditoría de órbita 3D completa tarda de 15 a 20 minutos para 30 piezas.
 - **Los shaders necesitan WebGL.** Sin WebGL el SVG se sigue leyendo y, con movimiento reducido, todas las figuras se detienen.
 
