@@ -209,6 +209,8 @@ Escribe `/anatomy` (en Codex, `$anatomy`) y di qué debería explicar la figura:
 
 No hace falta nombrar la skill. Claude también la carga cuando pides una ilustración isométrica, una figura explicativa para documentación, un blog post o una landing page, o un explicador interactivo. Antigravity, OpenCode, Codex y MiniMax Code hacen lo mismo.
 
+Si el pedido no dice dónde va la figura, con qué tema, si la quieres imprimible o en un OVA, cuánto debe abarcar o qué números reales mostrar, Anatomy lo pregunta una sola vez: en Claude Code con el selector de preguntas y en los demás agentes con una lista corta en el chat, siempre con una opción recomendada y una salida tipo "tú decides". Nunca pregunta qué máquina inventar. Si el dato ya está en tu pedido, o si corre sin poder preguntar, construye con los valores por defecto y los nombra en una línea. Los detalles están en [`references/brief.md`](references/brief.md).
+
 <details>
 <summary><b>Más prompts</b>, tomados de los <a href="evals/evals.json">evals</a> de la skill</summary>
 

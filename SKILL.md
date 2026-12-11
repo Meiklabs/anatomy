@@ -57,8 +57,8 @@ The fix for both is the same: a recognisable machine, built from many small, pre
 
 Work in this order. Write the concept and the parts list before any geometry. Most of the quality is decided there.
 
-1. **Size it before you start.** Name the size before any other work, and tell the user roughly how long it will take when the tier below calls for an estimate.
-   - **Figure**: one mechanism, 40–80 parts, SVG with at most one WebGL layer. Name the size and build it without asking. Do not quote a time to the user, since a Figure often finishes in well under an hour. For the progress checks below, budget up to an hour.
+1. **Brief it, then size it.** Before any geometry, ask the few choices that change the build — delivery, theme, extras, size and the real numbers — as `references/brief.md` sets them out. One round of at most four questions, only for what the request does not say, and never ask what the object should be: inventing it is the work. When you cannot ask (a headless run, an eval, a request for something quick), build with the defaults and name them in one line. Then name the size, and tell the user roughly how long it will take when the tier below calls for an estimate.
+   - **Figure**: one mechanism, 40–80 parts, SVG with at most one WebGL layer. Name the size and build it without asking for scope approval; the brief's questions still stand. Do not quote a time to the user, since a Figure often finishes in well under an hour. For the progress checks below, budget up to an hour.
    - **Hero**: a dense object, several WebGL layers or one 3D subject, 80–150 parts. About 2–4 hours. Say so, then build it unless the user asked for something quick.
    - **Epic**: a whole vehicle, building or plant with many moving systems, or the 3D mode on more than one subject. 6 hours or more. Do not start it. Give the estimate, propose a Hero version that keeps the core of the idea, and list what the full version would add. Build the Epic only when the user chooses it.
    - Whatever the size, have a working page that opens in the browser within the first hour, and deepen it from there. Run `date` at the start and at each step, and when a step runs past twice its share of the estimate, tell the user where it stands and what is left.
@@ -206,6 +206,7 @@ Read `references/ova.md` first.
 
 Read these as you need them:
 
+- `references/brief.md`: the questions asked before the build — delivery, theme, extras, size and the real numbers — with their wording, the skip rules (headless, evals, quick requests) and the one-line brief written at the top of the build. Read it at workflow step 1.
 - `references/craft.md`: the look in depth, including the parts vocabulary with code, tone tables, painter's order patterns, round parts, pipes and harnesses, exploded views, screens on faces, and the anti-patterns that got figures rejected. Read it before designing.
 - `references/kit.md`: the API, with signatures and examples.
 - `references/motion.md`: live behaviour (loops, springs, tours, pointer, keyboard, accessibility, reduced motion), plus envelopes for one-shot events, exploded views, depth re-sorting and arming, in vanilla JS and React.

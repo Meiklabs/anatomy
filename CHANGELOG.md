@@ -4,6 +4,10 @@ All notable changes to Anatomy are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- The brief. Before any geometry, the skill asks one round of at most four questions — delivery (standalone HTML, lone SVG, React), theme, extras (printable sheet, OVA), size, and the real numbers the figure must show — each with a recommended default and a "you decide" escape, and only for what the request does not say. `references/brief.md` holds the wording, the skip rules (headless runs, evals, quick requests, an answer already in the request) and the one-line brief written at the top of the build so later turns do not ask again. Claude Code asks with `AskUserQuestion`; the other agents ask the same list in plain text. A Figure is still built without waiting for scope approval (workflow step 1).
+
 ## [1.2.0] - 2026-12-11
 
 ### Added

@@ -49,13 +49,14 @@ vec3 dirFrom${name}(vec3 d){return d.x*${prefix}X+d.y*${prefix}Y+d.z*${prefix}Z;
 `;
 }
 
+const stable = (value) => Math.round(value * 1e12) / 1e12;
 export function glCamera(projection) {
   const a = ((projection.azimuth ?? 45) * Math.PI) / 180;
   const e = ((projection.elevation ?? 30) * Math.PI) / 180;
   return {
     origin: [projection.origin[0], projection.origin[1]],
     k: projection.scale * Math.sqrt(1.6),
-    cam: [Math.sin(a), Math.cos(a), Math.sin(e), Math.cos(e)],
+    cam: [stable(Math.sin(a)), stable(Math.cos(a)), stable(Math.sin(e)), stable(Math.cos(e))],
   };
 }
 
