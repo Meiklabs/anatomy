@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="OVA-indicador-de-caratula" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <lom xmlns="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1">
+      <general>
+        <title><langstring xml:lang="es">Medir con un indicador de carátula</langstring></title>
+        <language>es</language>
+        <description><langstring xml:lang="es">Objeto virtual de aprendizaje sobre el indicador de carátula: cómo el palpador, el resorte y la aguja convierten una diferencia de altura en una lectura, y cómo se compara una pieza contra bloques patrón.</langstring></description>
+        <keyword><langstring xml:lang="es">metrología</langstring></keyword><keyword><langstring xml:lang="es">indicador de carátula</langstring></keyword><keyword><langstring xml:lang="es">comparador</langstring></keyword><keyword><langstring xml:lang="es">bloques patrón</langstring></keyword><keyword><langstring xml:lang="es">medición</langstring></keyword>
+      </general>
+      <lifecycle>
+        <version><langstring xml:lang="es">1.0</langstring></version>
+        <contribute><role><value>author</value></role><centity><vcard>FN:Anatomy</vcard></centity></contribute>
+      </lifecycle>
+      <metametadata><metadatascheme>ADL SCORM 1.2</metadatascheme></metametadata>
+      <technical>
+        <format>text/html</format>
+        <location>index.html</location>
+      </technical>
+      <educational>
+        <learningresourcetype><value>simulation</value></learningresourcetype>
+        <intendedenduserrole><value>learner</value></intendedenduserrole>
+        <context><value>higher education</value></context>
+        <difficulty><value>medium</value></difficulty>
+        <typicallearningtime><datetime>00:30:00</datetime></typicallearningtime>
+        <description><langstring xml:lang="es">Objeto virtual de aprendizaje sobre el indicador de carátula: cómo el palpador, el resorte y la aguja convierten una diferencia de altura en una lectura, y cómo se compara una pieza contra bloques patrón.</langstring></description>
+        <language>es</language>
+      </educational>
+      <rights><cost><value>no</value></cost><copyrightandotherrestrictions><value>yes</value></copyrightandotherrestrictions><description><langstring xml:lang="es">CC BY 4.0</langstring></description></rights>
+      <classification><purpose><value>discipline</value></purpose><taxonpath><source><langstring xml:lang="es">Área de conocimiento</langstring></source><taxon><entry><langstring xml:lang="es">Metrología dimensional</langstring></entry></taxon></taxonpath></classification>
+    </lom>
+  </metadata>
+  <organizations default="ORG-1">
+    <organization identifier="ORG-1">
+      <title><langstring xml:lang="es">Medir con un indicador de carátula</langstring></title>
+      <item identifier="ITEM-1" identifierref="RES-1">
+        <title><langstring xml:lang="es">Medir con un indicador de carátula</langstring></title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+    </resource>
+  </resources>
+</manifest>

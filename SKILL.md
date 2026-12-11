@@ -1,6 +1,6 @@
 ---
 name: anatomy
-description: Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a "Linear-style" or "premium" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say "isometric". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.
+description: Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a "Linear-style" or "premium" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say "isometric". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout), packages it as a SCORM 1.2 learning object (OVA: objectives, activity, scored quiz and metadata) for an LMS, and publishes it to the Anatomy community gallery when asked.
 license: MIT
 compatibility: Written for Claude Code; also runs in Antigravity, OpenCode, Codex and MiniMax Code. Needs Node.js 20.10+, and Chrome or Chromium for the checks.
 metadata:
@@ -98,6 +98,7 @@ The kit is in `kit/`:
 | `scripts/inline-kit.mjs` | `kitScript()`, `glScript()` and `turnScript()` return the kit, the WebGL layer and the 3D runtime as source to inline into a standalone page. |
 | `scripts/turn-check.mjs`, `scripts/turn-bench.mjs` | 3D figures: fidelity against the kit builders, a z-buffer order check, pixel pops, line ends at 24 angles and frame timing in the browser; Node CPU time per part kind. |
 | `scripts/print.mjs`, `scripts/print-sheet.mjs` | Printable sheets: freeze poses of a built page as vector stills and lay them out as an A4 or Letter PDF in three formats (poster, drawing, detailed). `references/print.md`. |
+| `scripts/ova.mjs` | Learning objects: `ovaPage` builds the OVA page (introducción, objetivos, figura, contenido, actividad, autoevaluación) around a figure card, `scormManifest` writes the SCORM 1.2 manifest with its LOM metadata, and `writeOva` writes the folder and a zip that an LMS can import. The page finds the LMS API by itself and reports score, status and interactions. `references/ova.md`. |
 
 Pick the path that fits the project:
 
@@ -169,6 +170,24 @@ When the user wants the figure on paper (a handout, a poster, a PDF, an A4 or Le
 
 Offer all three when the user hasn't picked one. When the page shows a figure that has a PDF, put a link to it on the card with `pdfButton(href)` from `kit/pdf-button.mjs` inside the plate body (see `examples/push-button/build.mjs`); print first, then rebuild the page. `examples/raptor-engine/sheet.mjs` and `examples/arcade-cabinet/sheet.mjs` are the references. Read `references/print.md` first.
 
+## OVA: a learning object (SCORM 1.2)
+
+When the user wants the figure to teach — an OVA (objeto virtual de aprendizaje), a learning object, something to upload to Moodle or an LMS, a class activity with a graded check — wrap the finished figure in the shell from `scripts/ova.mjs` and pack it. Build the figure first; the OVA changes nothing about the drawing.
+
+```js
+import { ovaPage, writeOva } from "../../scripts/ova.mjs";
+const html = ovaPage({ meta, plate: figure.body, script: figure.script, intro, objectives, sections, activity, quiz });
+writeOva({ dir: join(HERE, "ova"), meta, files: [{ name: "index.html", content: html }] });
+```
+
+- **The parts, in order:** introducción, 2–4 objetivos testables ("explicar", "leer", "justificar"), the figure, 2–4 content sections, an activity done with the figure's own pointer and keys, and 3–5 questions with feedback on every option.
+- **Everything the OVA says is true to the model.** Content and quiz use the same numbers the figure shows; each question maps to one objective and its distractors are real mistakes.
+- **Metadata:** `title`, `slug`, `description`, `author`, `language`, `version`, `masteryScore` (70 unless it is a safety check), `typicalLearningTime`, `subject`, `license`. `scormManifest` refuses to build without the first four.
+- **The package reports to the LMS** on its own: `lesson_status`, `score` (0–100), `interactions`, `suspend_data`, `session_time`. Do not add a second SCORM runtime.
+- **Verify:** rebuild, unzip the zip elsewhere, read the page, take the quiz with a wrong answer, and run the figure's own checks. The example is `examples/ova-dial-indicator/` and `scripts/ova.test.mjs` holds the contract.
+
+Read `references/ova.md` first.
+
 ## References
 
 Read these as you need them:
@@ -182,4 +201,5 @@ Read these as you need them:
 - `references/walkthrough.md`: how the test rig was designed, step by step, from concept to code.
 - `references/3d.md`: the optional 3D mode: groups and poses, live layers, convex parts and their rules, materials, free groups, hinge chains, painter's order, static clutter around a turntable, shaders that follow the turn, the orbit audit, browser checks, performance and limits.
 - `references/print.md`: printable A4 or Letter sheets from a built figure: the three formats, the `sheet.mjs` spec (poses, parts as selectors, focus, hide, crops, rasters for WebGL) and how to check the PDF.
+- `references/ova.md`: packaging a figure as a SCORM 1.2 learning object: the page's parts, the activity and quiz rules, the metadata, what the package reports to the LMS, and how to verify it.
 - `references/publish.md`: sharing a finished figure in the community gallery with `scripts/publish.mjs`, only when the user asks; nothing is pushed for them.

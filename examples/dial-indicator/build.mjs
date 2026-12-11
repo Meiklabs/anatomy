@@ -1,11 +1,10 @@
 import { writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as k from "../../kit/iso-kit.mjs";
 import { kitScript } from "../../scripts/inline-kit.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const theme = process.argv.includes("--light") ? "light" : "dark";
 
 const WIDTH = 600;
 const HEIGHT = 380;
@@ -271,5 +270,14 @@ const body = k.plateHtml({
   body: `<div class="iso-stage" tabindex="0" role="slider" aria-label="Dial indicator: arrow keys move the carriage from block to block" aria-valuemin="0" aria-valuemax="18" aria-valuenow="18">${svg}</div>`,
 });
 
-writeFileSync(join(HERE, theme === "light" ? "dial-indicator-light.html" : "dial-indicator.html"), k.pageHtml({ title: "Dial indicator", theme, body, script: kitScript() + live }));
-console.log("wrote", theme === "light" ? "dial-indicator-light.html" : "dial-indicator.html");
+// The card without a page around it, so other pages (the OVA) can embed the same figure.
+export function dialFigure() {
+  return { title: "Dial indicator", body, script: kitScript() + live };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const theme = process.argv.includes("--light") ? "light" : "dark";
+  const figure = dialFigure();
+  writeFileSync(join(HERE, theme === "light" ? "dial-indicator-light.html" : "dial-indicator.html"), k.pageHtml({ title: figure.title, theme, body: figure.body, script: figure.script }));
+  console.log("wrote", theme === "light" ? "dial-indicator-light.html" : "dial-indicator.html");
+}

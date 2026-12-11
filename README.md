@@ -95,6 +95,17 @@ Three kinds of figure. All three share one kit, one camera and one set of craft 
 
 Each figure is light or dark. Light is the theme the skill designs for first, shaders included.
 
+### OVA: the figure as a learning object
+
+Ask for an OVA (objeto virtual de aprendizaje), a learning object or something to upload to Moodle, and the skill wraps a finished figure in a teaching page: objetivos, the interactive figure, 2–4 content sections, an activity done with the figure's own controls, and a 3–5 question autoevaluación with feedback on every option. The page finds the LMS API on its own and reports score, status and interactions; `scripts/ova.mjs` writes the SCORM 1.2 manifest with its LOM metadata and a zip the LMS imports.
+
+```js
+const html = ovaPage({ meta, plate: figure.body, script: figure.script, intro, objectives, sections, activity, quiz });
+writeOva({ dir: "ova", meta, files: [{ name: "index.html", content: html }] });
+```
+
+`examples/ova-dial-indicator/` is a complete Spanish OVA around the dial indicator, and `references/ova.md` has the rules.
+
 ## Install
 
 Anatomy is a standard [Agent Skill](https://agentskills.io): a folder with a `SKILL.md` at its root. This repository is that folder. Pick one way in:
