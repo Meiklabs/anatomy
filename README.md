@@ -8,13 +8,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1b19?style=flat-square" alt="Licencia MIT"></a>
   <a href="#requisitos"><img src="https://img.shields.io/badge/node-%E2%89%A5%2020.10-1b1b19?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 20.10 o superior"></a>
   <a href="#requisitos"><img src="https://img.shields.io/badge/dependencies-0-1b1b19?style=flat-square" alt="Sin dependencias"></a>
-  <a href="https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml"><img src="https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Meiklabs/anatomy/actions/workflows/ci.yml"><img src="https://github.com/Meiklabs/anatomy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center">
   <a href="https://skills.wheresryan.sh/anatomy"><img src="https://img.shields.io/badge/Website-skills.wheresryan.sh%2Fanatomy-1b1b19?style=for-the-badge" alt="Sitio web: skills.wheresryan.sh/anatomy"></a>
   &nbsp;
-  <a href="https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-1b1b19?style=for-the-badge&logo=github&logoColor=white" alt="Descargar ZIP"></a>
+  <a href="https://github.com/Meiklabs/anatomy/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-1b1b19?style=for-the-badge&logo=github&logoColor=white" alt="Descargar ZIP"></a>
   &nbsp;
   <a href="#instalación"><img src="https://img.shields.io/badge/Install-npx_skills_add-d7d7d0?style=for-the-badge&labelColor=1b1b19&logo=npm&logoColor=white" alt="Instalar con npx"></a>
 </p>
@@ -45,7 +45,7 @@ Después Claude construye esa cosa con decenas de piezas sólidas, pequeñas y s
 ## Inicio rápido
 
 ```sh
-npx skills add wheresryan22/anatomy -g
+npx skills add Meiklabs/anatomy -g
 ```
 
 La CLI pregunta qué agentes configurar (Claude Code, Antigravity, OpenCode, Codex, MiniMax Code). Para saltarte la pregunta, agrega `-a claude-code`, `-a antigravity`, `-a opencode`, `-a codex` o `-a minimax-code`.
@@ -112,18 +112,18 @@ Anatomy es una [Agent Skill](https://agentskills.io) estándar: una carpeta con 
 
 | | Comando | Se instala en |
 |---|---|---|
-| **CLI de skills**, para ti (Claude Code) | `npx skills add wheresryan22/anatomy -g -a claude-code` | `~/.claude/skills/anatomy` |
-| **CLI de skills**, para ti (Antigravity) | `npx skills add wheresryan22/anatomy -g -a antigravity` | `~/.gemini/antigravity/skills/anatomy` |
-| **CLI de skills**, para ti (OpenCode) | `npx skills add wheresryan22/anatomy -g -a opencode` | `~/.config/opencode/skills/anatomy` |
-| **CLI de skills**, para ti (Codex) | `npx skills add wheresryan22/anatomy -g -a codex` | `~/.agents/skills/anatomy` |
-| **CLI de skills**, para ti (MiniMax Code) | `npx skills add wheresryan22/anatomy -g -a minimax-code` | `~/.minimax/skills/anatomy` |
-| **CLI de skills**, para un proyecto | `npx skills add wheresryan22/anatomy` | `.claude/skills/anatomy` para Claude Code, `.agents/skills/anatomy` para Antigravity, OpenCode y Codex, `.minimax/skills/anatomy` para MiniMax Code |
-| **git**, para ti (Claude Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.claude/skills/anatomy` | `~/.claude/skills/anatomy` |
-| **git**, para ti (Antigravity) | `git clone https://github.com/wheresryan22/anatomy.git ~/.gemini/antigravity/skills/anatomy` | `~/.gemini/antigravity/skills/anatomy` |
-| **git**, para ti (OpenCode) | `git clone https://github.com/wheresryan22/anatomy.git ~/.config/opencode/skills/anatomy` | `~/.config/opencode/skills/anatomy` |
-| **git**, para ti (Codex) | `git clone https://github.com/wheresryan22/anatomy.git ~/.agents/skills/anatomy` | `~/.agents/skills/anatomy` |
-| **git**, para ti (MiniMax Code) | `git clone https://github.com/wheresryan22/anatomy.git ~/.minimax/skills/anatomy` | `~/.minimax/skills/anatomy` |
-| **git**, para un proyecto | `git clone https://github.com/wheresryan22/anatomy.git .claude/skills/anatomy` | `.claude/skills/anatomy` (Claude Code y OpenCode) o `.agents/skills/anatomy` (Antigravity, OpenCode, Codex y MiniMax Code) |
+| **CLI de skills**, para ti (Claude Code) | `npx skills add Meiklabs/anatomy -g -a claude-code` | `~/.claude/skills/anatomy` |
+| **CLI de skills**, para ti (Antigravity) | `npx skills add Meiklabs/anatomy -g -a antigravity` | `~/.gemini/antigravity/skills/anatomy` |
+| **CLI de skills**, para ti (OpenCode) | `npx skills add Meiklabs/anatomy -g -a opencode` | `~/.config/opencode/skills/anatomy` |
+| **CLI de skills**, para ti (Codex) | `npx skills add Meiklabs/anatomy -g -a codex` | `~/.agents/skills/anatomy` |
+| **CLI de skills**, para ti (MiniMax Code) | `npx skills add Meiklabs/anatomy -g -a minimax-code` | `~/.minimax/skills/anatomy` |
+| **CLI de skills**, para un proyecto | `npx skills add Meiklabs/anatomy` | `.claude/skills/anatomy` para Claude Code, `.agents/skills/anatomy` para Antigravity, OpenCode y Codex, `.minimax/skills/anatomy` para MiniMax Code |
+| **git**, para ti (Claude Code) | `git clone https://github.com/Meiklabs/anatomy.git ~/.claude/skills/anatomy` | `~/.claude/skills/anatomy` |
+| **git**, para ti (Antigravity) | `git clone https://github.com/Meiklabs/anatomy.git ~/.gemini/antigravity/skills/anatomy` | `~/.gemini/antigravity/skills/anatomy` |
+| **git**, para ti (OpenCode) | `git clone https://github.com/Meiklabs/anatomy.git ~/.config/opencode/skills/anatomy` | `~/.config/opencode/skills/anatomy` |
+| **git**, para ti (Codex) | `git clone https://github.com/Meiklabs/anatomy.git ~/.agents/skills/anatomy` | `~/.agents/skills/anatomy` |
+| **git**, para ti (MiniMax Code) | `git clone https://github.com/Meiklabs/anatomy.git ~/.minimax/skills/anatomy` | `~/.minimax/skills/anatomy` |
+| **git**, para un proyecto | `git clone https://github.com/Meiklabs/anatomy.git .claude/skills/anatomy` | `.claude/skills/anatomy` (Claude Code y OpenCode) o `.agents/skills/anatomy` (Antigravity, OpenCode, Codex y MiniMax Code) |
 | **Descarga**, sin git | ver abajo | cualquiera de las carpetas de arriba |
 
 <details>
@@ -151,22 +151,22 @@ Clona el repositorio dentro de una de las carpetas de skills, de modo que `SKILL
 
 <br>
 
-[Descarga el ZIP](https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip), descomprímelo, renombra la carpeta de `anatomy-main` a `anatomy` y muévela a `~/.claude/skills/` (Claude Code), `~/.gemini/antigravity/skills/` (Antigravity), `~/.config/opencode/skills/` (OpenCode), `~/.agents/skills/` (Codex) o `~/.minimax/skills/` (MiniMax Code).
+[Descarga el ZIP](https://github.com/Meiklabs/anatomy/archive/refs/heads/main.zip), descomprímelo, renombra la carpeta de `anatomy-main` a `anatomy` y muévela a `~/.claude/skills/` (Claude Code), `~/.gemini/antigravity/skills/` (Antigravity), `~/.config/opencode/skills/` (OpenCode), `~/.agents/skills/` (Codex) o `~/.minimax/skills/` (MiniMax Code).
 
 O en una línea, en macOS o Linux:
 
 ```sh
-mkdir -p ~/.claude/skills/anatomy && curl -L https://github.com/wheresryan22/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.claude/skills/anatomy
+mkdir -p ~/.claude/skills/anatomy && curl -L https://github.com/Meiklabs/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.claude/skills/anatomy
 ```
 
 Para Antigravity, OpenCode, Codex o MiniMax Code, pon los mismos archivos en `~/.gemini/antigravity/skills/anatomy`, `~/.config/opencode/skills/anatomy`, `~/.agents/skills/anatomy` o `~/.minimax/skills/anatomy`:
 
 ```sh
-mkdir -p ~/.gemini/antigravity/skills/anatomy && curl -L https://github.com/wheresryan22/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.gemini/antigravity/skills/anatomy
+mkdir -p ~/.gemini/antigravity/skills/anatomy && curl -L https://github.com/Meiklabs/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.gemini/antigravity/skills/anatomy
 ```
 
 ```sh
-mkdir -p ~/.config/opencode/skills/anatomy && curl -L https://github.com/wheresryan22/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.config/opencode/skills/anatomy
+mkdir -p ~/.config/opencode/skills/anatomy && curl -L https://github.com/Meiklabs/anatomy/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/.config/opencode/skills/anatomy
 ```
 
 </details>
@@ -334,8 +334,8 @@ anatomy/
 
 Las issues y los pull requests son bienvenidos. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): cubre cómo compilar los ejemplos, los checks y las reglas de la casa que todo cambio debe mantener (entre ellas, nada de comentarios en el código y cambios al kit que dejen cada ejemplo existente byte a byte idéntico). Sigue el [Código de Conducta](CODE_OF_CONDUCT.md) y reporta los problemas de seguridad como se describe en [SECURITY.md](SECURITY.md).
 
-- [Reportar un bug](https://github.com/wheresryan22/anatomy/issues/new?template=bug_report.yml)
-- [Pedir una figura](https://github.com/wheresryan22/anatomy/issues/new?template=figure_request.yml)
+- [Reportar un bug](https://github.com/Meiklabs/anatomy/issues/new?template=bug_report.yml)
+- [Pedir una figura](https://github.com/Meiklabs/anatomy/issues/new?template=figure_request.yml)
 - [Changelog](CHANGELOG.md)
 
 ## Licencia

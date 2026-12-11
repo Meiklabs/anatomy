@@ -13,7 +13,7 @@ You need:
 - **Claude Code**, Antigravity, OpenCode, Codex or MiniMax Code, to try the skill itself.
 
 ```sh
-git clone https://github.com/wheresryan22/anatomy.git
+git clone https://github.com/Meiklabs/anatomy.git
 cd anatomy
 ```
 
@@ -164,4 +164,4 @@ CI must pass before a merge.
 
 ## Reporting a bug or asking for a figure
 
-Use the [issue forms](https://github.com/wheresryan22/anatomy/issues/new/choose). For a figure that came out wrong, include the prompt, the theme, where the figure lives (HTML, SVG or React), and a screenshot or close-up of the fault.
+Use the [issue forms](https://github.com/Meiklabs/anatomy/issues/new/choose). For a figure that came out wrong, include the prompt, the theme, where the figure lives (HTML, SVG or React), and a screenshot or close-up of the fault.
