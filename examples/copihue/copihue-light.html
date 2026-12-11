@@ -138,10 +138,13 @@ const ELEVATION = 30;
 const SHADES = 4;
 const RADIANS = Math.PI / 180;
 const UNIT = Math.sqrt(1.6);
+// Rounded to 12 decimals so a page built on macOS and on Windows is byte-identical: Math.sin and Math.cos can
+// differ in the last bit between platforms, and the difference reaches the serialised camera data.
+const stable = (value) => Math.round(value * 1e12) / 1e12;
 function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
     const a = azimuth * RADIANS;
     const e = elevation * RADIANS;
-    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+    return { sinA: stable(Math.sin(a)), cosA: stable(Math.cos(a)), sinE: stable(Math.sin(e)), cosE: stable(Math.cos(e)), k: scale * UNIT };
 }
 function iso([x, y, z], projection) {
     const { origin } = projection;
@@ -830,7 +833,7 @@ const ISO_CSS = `
 @media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
 `;
 
-const PIVOT = [345.68244156592874,27.894175372350503];
+const PIVOT = [345.68244156592766,27.89417537236079];
 const PERIOD = 851;
 const OMEGA = (2 * Math.PI) / (PERIOD / 1000);
 const stage = document.querySelector(".iso-stage");

@@ -3,10 +3,13 @@ export const ELEVATION = 30;
 export const SHADES = 4;
 const RADIANS = Math.PI / 180;
 const UNIT = Math.sqrt(1.6);
+// Rounded to 12 decimals so a page built on macOS and on Windows is byte-identical: Math.sin and Math.cos can
+// differ in the last bit between platforms, and the difference reaches the serialised camera data.
+const stable = (value) => Math.round(value * 1e12) / 1e12;
 export function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
     const a = azimuth * RADIANS;
     const e = elevation * RADIANS;
-    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+    return { sinA: stable(Math.sin(a)), cosA: stable(Math.cos(a)), sinE: stable(Math.sin(e)), cosE: stable(Math.cos(e)), k: scale * UNIT };
 }
 export function iso([x, y, z], projection) {
     const { origin } = projection;
