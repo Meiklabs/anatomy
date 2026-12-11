@@ -1218,7 +1218,7 @@ export function loftPieces(rings, P, { caps = "ends" } = {}) {
       const previous = (j - 1 + count) % count;
       const here = normals[j];
       const before = normals[previous];
-      const sharp = dot3(here, before) < Math.cos(0.35);
+      const sharp = dot3(here, before) < Math.cos(0.72);
       if (!sharp) continue;
       if (dot3(here, V) <= 1e-6 && dot3(before, V) <= 1e-6) continue;
       creases.push(pathOf([iso(A[j], P), iso(B[j], P)]));

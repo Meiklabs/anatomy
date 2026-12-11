@@ -77,21 +77,18 @@ function fin({ at: root, along, across, length, width, thickness = 0.4, bend = 0
 }
 
 const caudal = fin({ at: [TAIL_X + 0.2, 0, BODY_Z], along: [-1, 0, 0], across: [0, 0, 1], length: 9, width: 9.2, bend: 0 });
-const dorsal = fin({ at: [-1.5, 0, BODY_Z + 5.7], along: [0.94, 0, 0.18], across: [0, 0, 1], length: 8.5, width: 3.4 });
+const dorsal = fin({ at: [-3.5, 0, BODY_Z + 5.4], along: [0.96, 0, 0.14], across: [0, 0, 1], length: 10, width: 2.8 });
 const anal = fin({ at: [-4.5, 0, BODY_Z - 5.2], along: [0.8, 0, -0.28], across: [0, 0, 1], length: 5.5, width: 3.2 });
 const pectoral = fin({ at: [9, 3.4, BODY_Z - 2], along: [0.35, 0.9, -0.2], across: [0, 0, 1], length: 4, width: 2.4, bend: 0.3 });
 
 const rodRings = limbRings([[1, 0, 1], [2.4, 0, 5], [3, 0, BODY_Z - 5.4]], [0.75, 0.7, 0.65], { count: 8 });
 
-const frontBands = G.loftPieces(rings.slice(CUT), P);
-const tailBands = G.loftPieces(rings.slice(0, CUT + 1), P);
-const bodyItems = swept(frontBands, { tone: "mid", material: "scale" });
+const frontBody = G.loft(rings.slice(CUT), P);
+const rearBody = G.loft(rings.slice(0, CUT + 4), P);
+const bodyItems = [{ depth: depth([2, 0, BODY_Z]), html: S(frontBody, { tone: "mid", material: "scale" }) }];
 
-const tailHtml = [
-  ...tailBands.map((piece) => S(piece.paths, { tone: "mid", material: "scale" })),
-  ...caudal.items.map((item) => item.html),
-].join("");
-const tailDepth = Math.min(...tailBands.map((piece) => piece.depth), ...caudal.items.map((item) => item.depth));
+const tailHtml = [S(rearBody, { tone: "mid", material: "scale" }), ...caudal.items.map((item) => item.html)].join("");
+const tailDepth = depth([-10, 0, BODY_Z]);
 
 const eyeAt = [13.6, 3.7, BODY_Z + 2];
 const eye = { depth: depth(eyeAt), html: S(G.sphereOf(eyeAt, 0.95, P, { steps: 24 }), { tone: "hi", material: "wood" }) };

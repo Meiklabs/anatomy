@@ -73,7 +73,7 @@ function base() {
   out.push(k.faceTextSvg(k.topMatrix([plate.x + 5, plate.y + plate.d / 2 + 1.1], 1.2, P, "x"), "Lapageria rosea", { size: 3.2, tone: "hi" }));
   out.push(D([at([plate.x + 3, plate.y + 3, 1.2]), at([plate.x + plate.w - 3, plate.y + plate.d - 3, 1.2])], { size: 0.4 }));
   out.push(S(k.cylinder(0, 0, 8.4, 0, 9, P, 32), { tone: "mid", material: "brass" }));
-  out.push(L(k.knurl(0, 0, 8.4, 0, 9, 40, P), { tone: "lo" }));
+  out.push(L(k.knurl(0, 0, 8.4, 0, 9, 40, P, 0), { tone: "lo" }));
   out.push(S(k.cylinder(0, 0, 6.4, 9, 2.2, P, 32), { tone: "hi", material: "brass" }));
   return out.join("");
 }
@@ -102,7 +102,7 @@ function leaf({ at: root, along, up, length, width }) {
       veins.push(L(k.pathOf([at(centre), at(margin)]), { tone: "lo" }));
     }
   }
-  items.push({ depth: depth(leafCentre(rings[Math.floor(rings.length / 2)])), html: `<g class="leaf-veins">${L(k.pathOf(spine), { tone: "lo" })}${veins.join("")}</g>` });
+  items.push({ depth: depth(leafCentre(rings[Math.floor(rings.length / 2)])), html: `<g class="leaf-veins">${L(k.pathOf(spine), { tone: "lo" })}${veins.join("")}</g>${D([spine[0], spine[spine.length - 1]], { size: 0.5, tone: "lo" })}` });
   return { rings, items };
 }
 
@@ -138,7 +138,15 @@ function flower() {
 function bud() {
   const F = G.frameAlong(BUD_TOP, G.unit3([0, 0, -1]));
   const body = S(G.lathe(BUD, F, P, { steps: 32, rims: "all" }), { tone: "mid", material: "petal" });
-  const ribs = k.fadedSvg(G.ribsOf(F, 2, 9, (s) => 1.2 + (2.1 * s) / 11, 6, P, { fade: [0.5, 1] }));
+  const budR = (s) => {
+    for (let index = 0; index < BUD.length - 1; index += 1) {
+      const [s0, r0] = BUD[index];
+      const [s1, r1] = BUD[index + 1];
+      if (s >= s0 && s <= s1) return r0 + ((r1 - r0) * (s - s0)) / (s1 - s0);
+    }
+    return BUD[BUD.length - 1][1];
+  };
+  const ribs = k.fadedSvg(G.ribsOf(F, 0.05, 10.95, budR, 6, P, { fade: [0.5, 1] }));
   return { depth: depth(G.add3(BUD_TOP, [0, 0, -5])), html: body + ribs };
 }
 
