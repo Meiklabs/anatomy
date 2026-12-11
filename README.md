@@ -133,7 +133,7 @@ Anatomy es una [Agent Skill](https://agentskills.io) estándar: una carpeta con 
 
 La CLI de [`skills`](https://github.com/vercel-labs/skills) encuentra el `SKILL.md` en la raíz de este repositorio y lo instala como `anatomy`. Por defecto se instala en el proyecto actual y pregunta qué agentes configurar. `-g` la instala para tu usuario y `-a claude-code` configura solo Claude Code. Usa `-a antigravity`, `-a opencode`, `-a codex` o `-a minimax-code` para configurar solo Antigravity, OpenCode, Codex o MiniMax Code.
 
-La CLI copia todo el repositorio, ejemplos incluidos (unos 10 MB). Necesita un Node.js reciente: la versión 1.7.1 de la CLI pide 22.20 o superior.
+La CLI copia todo el repositorio, ejemplos incluidos (unos 27 MB). Necesita un Node.js reciente: la versión 1.7.1 de la CLI pide 22.20 o superior.
 
 </details>
 
