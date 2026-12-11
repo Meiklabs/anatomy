@@ -4,6 +4,8 @@ All notable changes to Anatomy are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - Organic mode: plants and animals. `kit/lathe.mjs` gains `loftPieces`/`loft` (a swept surface from rings of equal length, one depth-sorted band per span, shaded face by face) and `ribsAlong` (ribs on a radius that changes along the part; `ribsOf` accepts a radius function). `kit/organic.mjs` builds the rings: `limbRings` with parallel-transported frames and a Catmull-Rom path, `leafRings` for leaves, petals and fins (lens section, `bend`, `curl`, explicit `across`). `kit/organic-audit.mjs` adds `meld` for declared organic contacts and the sweep checks (`organicAudit`, `organicAuditOrExit`). `solidSvg({ material })` and `<Solid material>` paint a solid from a palette of nine materials (`leaf`, `stem`, `petal`, `shell`, `wood`, `brass`, `skin`, `water`, `scale`) with seven tones each in both themes. `references/organic.md` is the guide; `examples/copihue/` and `examples/pejerrey/` are the references; `scripts/loft.test.mjs`, `scripts/material.test.mjs` and `scripts/organic-audit.test.mjs` hold the contract.
