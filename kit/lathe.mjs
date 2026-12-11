@@ -1019,7 +1019,9 @@ export const fadeOf = (value, [lo, hi]) => {
   return t * t * (3 - 2 * t);
 };
 
-export function ribsOf(F, s0, s1, r, count, P, { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = {}) {
+export function ribsOf(F, s0, s1, r, count, P, options = {}) {
+  if (typeof r === "function") return ribsAlong(F, s0, s1, r, count, P, options);
+  const { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = options;
   const V = viewOf(P);
   const lines = [];
   const slope = (r1 - r) / (s1 - s0 || 1);
@@ -1181,4 +1183,105 @@ export function spiral(F, s, r0, r1, a0, a1, steps = 28) {
 
 export function arcPoints(F, s, r, a0, a1, steps = 24) {
   return Array.from({ length: steps + 1 }, (_, index) => pointOf(F, s, r, a0 + ((a1 - a0) * index) / steps));
+}
+// A swept solid: rings of equal length along an axis, shaded face by face. Each band is its own solid so a
+// caller can sort bands by depth; caps are filled when they face the camera. Rings must wind the same way.
+export function loftPieces(rings, P, { caps = "ends" } = {}) {
+  if (!Array.isArray(rings) || rings.length < 2) throw new Error("loft: needs at least two rings");
+  const count = rings[0].length;
+  if (count < 3) throw new Error("loft: a ring needs at least three points");
+  if (rings.some((ring) => ring.length !== count)) throw new Error("loft: every ring needs the same number of points");
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const centreOf = (ring) => mul3(ring.reduce((sum, point) => add3(sum, point), [0, 0, 0]), 1 / ring.length);
+  const pieces = [];
+  const faceNormals = new Map();
+  const outward = (normal, from, to) => (dot3(normal, sub3(to, from)) < 0 ? mul3(normal, -1) : normal);
+  for (let index = 0; index < rings.length - 1; index++) {
+    const A = rings[index];
+    const B = rings[index + 1];
+    const middle = mul3(add3(centreOf(A), centreOf(B)), 0.5);
+    const buckets = [[], [], [], [], []];
+    const normals = [];
+    for (let j = 0; j < count; j += 1) {
+      const next = (j + 1) % count;
+      const quad = [A[j], A[next], B[next], B[j]];
+      const centre = mul3(quad.reduce((sum, point) => add3(sum, point), [0, 0, 0]), 0.25);
+      const normal = outward(unit3(cross3(sub3(A[next], A[j]), sub3(B[j], A[j]))), middle, centre);
+      normals.push(normal);
+      faceNormals.set(`${index}:${j}`, normal);
+      if (dot3(normal, V) <= 1e-6) continue;
+      buckets[bandOf(dot3(normal, L))].push(pathOf(quad.map((point) => iso(point, P)), true));
+    }
+    const hull = [A, B].flat().map((point) => iso(point, P));
+    const creases = [];
+    for (let j = 0; j < count; j += 1) {
+      const previous = (j - 1 + count) % count;
+      const here = normals[j];
+      const before = normals[previous];
+      const sharp = dot3(here, before) < Math.cos(0.35);
+      if (!sharp) continue;
+      if (dot3(here, V) <= 1e-6 && dot3(before, V) <= 1e-6) continue;
+      creases.push(pathOf([iso(A[j], P), iso(B[j], P)]));
+    }
+    const ends = [];
+    if (index === 0 && (caps === "ends" || caps === "start")) ends.push({ ring: A, normal: mul3(unit3(sub3(centreOf(A), centreOf(B))), 1) });
+    if (index === rings.length - 2 && (caps === "ends" || caps === "end")) ends.push({ ring: B, normal: unit3(sub3(centreOf(B), centreOf(A))) });
+    for (const cap of ends) {
+      if (dot3(cap.normal, V) <= 1e-6) continue;
+      buckets[bandOf(dot3(cap.normal, L))].push(pathOf(cap.ring.map((point) => iso(point, P)), true));
+    }
+    pieces.push({
+      depth: dot3(middle, V),
+      paths: {
+        fill: pathOf(hullOf(hull), true),
+        outline: pathOf(hullOf(hull), true),
+        crease: creases.join(""),
+        top: buckets[4].join(""),
+        shades: buckets.slice(0, 4).map((list) => list.join("")),
+      },
+    });
+  }
+  return pieces.sort((left, right) => left.depth - right.depth);
+}
+
+export function loft(rings, P, options = {}) {
+  const pieces = loftPieces(rings, P, options);
+  return {
+    fill: pieces[0].paths.fill,
+    outline: pieces[0].paths.outline,
+    crease: pieces.map((piece) => piece.paths.crease).join(""),
+    top: pieces.map((piece) => piece.paths.top).join(""),
+    shades: [0, 1, 2, 3].map((shade) => pieces.map((piece) => piece.paths.shades[shade]).join("")),
+  };
+}
+// Ribs that follow a meridian of changing radius: a rib row on a bell, a bud or a barrel of revolution.
+export function ribsAlong(F, s0, s1, radiusAt, count, P, { phase = 0, steps = 14, least = 0.12, fade = null, seams = false } = {}) {
+  const V = viewOf(P);
+  const lines = [];
+  const h = (s1 - s0) / Math.max(steps, 1) / 8 || 1e-4;
+  const slopeAt = (s) => (radiusAt(Math.min(s1, s + h)) - radiusAt(Math.max(s0, s - h))) / (Math.min(s1, s + h) - Math.max(s0, s - h) || 1);
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    const points = Array.from({ length: steps + 1 }, (_, step) => {
+      const s = s0 + ((s1 - s0) * step) / steps;
+      return pointOf(F, s, radiusAt(s), t);
+    });
+    const radial = radialOf(F, t);
+    const slope = slopeAt((s0 + s1) / 2);
+    const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+    const facing = dot3(normal, V);
+    const d = pathOf(points.map((point) => iso(point, P)));
+    if (fade) {
+      const alpha = fadeOf(facing, fade);
+      if (alpha > 0.02) lines.push({ d, alpha });
+      continue;
+    }
+    if (facing >= least) lines.push(d);
+  }
+  const ends = seams
+    ? [seams === "last" ? "" : arcOf(F, s0, radiusAt(s0), P, { slope: slopeAt(s0) }), seams === "first" ? "" : arcOf(F, s1, radiusAt(s1), P, { slope: slopeAt(s1) })].filter(Boolean)
+    : [];
+  if (fade) return [...lines, ...ends.map((d) => ({ d, alpha: 1 }))];
+  return [...lines, ...ends].join("");
 }

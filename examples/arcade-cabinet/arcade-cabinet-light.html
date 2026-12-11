@@ -42,6 +42,22 @@
 .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
 .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
 .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-solid[data-material]>.iso-fill{fill:var(--mat-fill)}
+.iso-solid[data-material]>.iso-shade[data-shade="0"]{fill:var(--mat-s0)}
+.iso-solid[data-material]>.iso-shade[data-shade="1"]{fill:var(--mat-s1)}
+.iso-solid[data-material]>.iso-shade[data-shade="2"]{fill:var(--mat-s2)}
+.iso-solid[data-material]>.iso-shade[data-shade="3"]{fill:var(--mat-s3)}
+.iso-solid[data-material]>.iso-top{fill:var(--mat-top)}
+.iso-solid[data-material]>.iso-crease,.iso-solid[data-material]>.iso-bevel{stroke:var(--mat-line)}
+.iso-solid[data-material]>.iso-edge{stroke:var(--mat-line)}
+.iso-solid[data-material="leaf"]{--mat-fill:#162b1a;--mat-s0:#1d3722;--mat-s1:#27492d;--mat-s2:#335c38;--mat-s3:#3f6e44;--mat-top:#4d814f;--mat-line:#356b39}
+.iso-solid[data-material="stem"]{--mat-fill:#22341c;--mat-s0:#2a3f22;--mat-s1:#36512a;--mat-s2:#436333;--mat-s3:#50753c;--mat-top:#5e8747;--mat-line:#41682f}
+.iso-solid[data-material="petal"]{--mat-fill:#5a1017;--mat-s0:#6d161f;--mat-s1:#83202a;--mat-s2:#9a2a35;--mat-s3:#b13641;--mat-top:#c94a55;--mat-line:#a8333f}
+.iso-solid[data-material="shell"]{--mat-fill:#5c1214;--mat-s0:#701a1c;--mat-s1:#862326;--mat-s2:#9d2d30;--mat-s3:#b53a3c;--mat-top:#cc4b4c;--mat-line:#8e2a2c}
+.iso-solid[data-material="wood"]{--mat-fill:#241b12;--mat-s0:#2f2419;--mat-s1:#3d2f21;--mat-s2:#4b3a29;--mat-s3:#5a4631;--mat-top:#6b543b;--mat-line:#4a3a2a}
+.iso-solid[data-material="brass"]{--mat-fill:#4a3a17;--mat-s0:#5d4a1d;--mat-s1:#7a6226;--mat-s2:#977a31;--mat-s3:#b49441;--mat-top:#cfae55;--mat-line:#8a6f2c}
+.iso-solid[data-material="skin"]{--mat-fill:#4a2f24;--mat-s0:#593a2c;--mat-s1:#6b4736;--mat-s2:#7d5643;--mat-s3:#8f6650;--mat-top:#a1785f;--mat-line:#6b4636}
+.iso-solid[data-material="water"]{--mat-fill:#123a52;--mat-s0:#16455f;--mat-s1:#1c546f;--mat-s2:#23647f;--mat-s3:#2b7590;--mat-top:#3486a0;--mat-line:#2a6a82}
 .iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
 .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
 .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
@@ -572,7 +588,7 @@ const attrs = (pairs) => Object.entries(pairs)
     .filter(([, value]) => value !== undefined && value !== false)
     .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
     .join("");
-function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, material, inner = "" } = {}) {
     const parts = [];
     if (halo)
         parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
@@ -591,7 +607,7 @@ function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = fa
     if (inner)
         parts.push(inner);
     parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
-    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined, "data-material": material })}>${parts.join("")}</g>`;
 }
 function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
     if (!d)
@@ -768,6 +784,22 @@ const ISO_CSS = `
 .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
 .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
 .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-solid[data-material]>.iso-fill{fill:var(--mat-fill)}
+.iso-solid[data-material]>.iso-shade[data-shade="0"]{fill:var(--mat-s0)}
+.iso-solid[data-material]>.iso-shade[data-shade="1"]{fill:var(--mat-s1)}
+.iso-solid[data-material]>.iso-shade[data-shade="2"]{fill:var(--mat-s2)}
+.iso-solid[data-material]>.iso-shade[data-shade="3"]{fill:var(--mat-s3)}
+.iso-solid[data-material]>.iso-top{fill:var(--mat-top)}
+.iso-solid[data-material]>.iso-crease,.iso-solid[data-material]>.iso-bevel{stroke:var(--mat-line)}
+.iso-solid[data-material]>.iso-edge{stroke:var(--mat-line)}
+.iso-solid[data-material="leaf"]{--mat-fill:#162b1a;--mat-s0:#1d3722;--mat-s1:#27492d;--mat-s2:#335c38;--mat-s3:#3f6e44;--mat-top:#4d814f;--mat-line:#356b39}
+.iso-solid[data-material="stem"]{--mat-fill:#22341c;--mat-s0:#2a3f22;--mat-s1:#36512a;--mat-s2:#436333;--mat-s3:#50753c;--mat-top:#5e8747;--mat-line:#41682f}
+.iso-solid[data-material="petal"]{--mat-fill:#5a1017;--mat-s0:#6d161f;--mat-s1:#83202a;--mat-s2:#9a2a35;--mat-s3:#b13641;--mat-top:#c94a55;--mat-line:#a8333f}
+.iso-solid[data-material="shell"]{--mat-fill:#5c1214;--mat-s0:#701a1c;--mat-s1:#862326;--mat-s2:#9d2d30;--mat-s3:#b53a3c;--mat-top:#cc4b4c;--mat-line:#8e2a2c}
+.iso-solid[data-material="wood"]{--mat-fill:#241b12;--mat-s0:#2f2419;--mat-s1:#3d2f21;--mat-s2:#4b3a29;--mat-s3:#5a4631;--mat-top:#6b543b;--mat-line:#4a3a2a}
+.iso-solid[data-material="brass"]{--mat-fill:#4a3a17;--mat-s0:#5d4a1d;--mat-s1:#7a6226;--mat-s2:#977a31;--mat-s3:#b49441;--mat-top:#cfae55;--mat-line:#8a6f2c}
+.iso-solid[data-material="skin"]{--mat-fill:#4a2f24;--mat-s0:#593a2c;--mat-s1:#6b4736;--mat-s2:#7d5643;--mat-s3:#8f6650;--mat-top:#a1785f;--mat-line:#6b4636}
+.iso-solid[data-material="water"]{--mat-fill:#123a52;--mat-s0:#16455f;--mat-s1:#1c546f;--mat-s2:#23647f;--mat-s3:#2b7590;--mat-top:#3486a0;--mat-line:#2a6a82}
 .iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
 .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
 .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
@@ -1853,7 +1885,9 @@ const fadeOf = (value, [lo, hi]) => {
   return t * t * (3 - 2 * t);
 };
 
-function ribsOf(F, s0, s1, r, count, P, { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = {}) {
+function ribsOf(F, s0, s1, r, count, P, options = {}) {
+  if (typeof r === "function") return ribsAlong(F, s0, s1, r, count, P, options);
+  const { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = options;
   const V = viewOf(P);
   const lines = [];
   const slope = (r1 - r) / (s1 - s0 || 1);
@@ -2015,6 +2049,107 @@ function spiral(F, s, r0, r1, a0, a1, steps = 28) {
 
 function arcPoints(F, s, r, a0, a1, steps = 24) {
   return Array.from({ length: steps + 1 }, (_, index) => pointOf(F, s, r, a0 + ((a1 - a0) * index) / steps));
+}
+// A swept solid: rings of equal length along an axis, shaded face by face. Each band is its own solid so a
+// caller can sort bands by depth; caps are filled when they face the camera. Rings must wind the same way.
+function loftPieces(rings, P, { caps = "ends" } = {}) {
+  if (!Array.isArray(rings) || rings.length < 2) throw new Error("loft: needs at least two rings");
+  const count = rings[0].length;
+  if (count < 3) throw new Error("loft: a ring needs at least three points");
+  if (rings.some((ring) => ring.length !== count)) throw new Error("loft: every ring needs the same number of points");
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const centreOf = (ring) => mul3(ring.reduce((sum, point) => add3(sum, point), [0, 0, 0]), 1 / ring.length);
+  const pieces = [];
+  const faceNormals = new Map();
+  const outward = (normal, from, to) => (dot3(normal, sub3(to, from)) < 0 ? mul3(normal, -1) : normal);
+  for (let index = 0; index < rings.length - 1; index++) {
+    const A = rings[index];
+    const B = rings[index + 1];
+    const middle = mul3(add3(centreOf(A), centreOf(B)), 0.5);
+    const buckets = [[], [], [], [], []];
+    const normals = [];
+    for (let j = 0; j < count; j += 1) {
+      const next = (j + 1) % count;
+      const quad = [A[j], A[next], B[next], B[j]];
+      const centre = mul3(quad.reduce((sum, point) => add3(sum, point), [0, 0, 0]), 0.25);
+      const normal = outward(unit3(cross3(sub3(A[next], A[j]), sub3(B[j], A[j]))), middle, centre);
+      normals.push(normal);
+      faceNormals.set(`${index}:${j}`, normal);
+      if (dot3(normal, V) <= 1e-6) continue;
+      buckets[bandOf(dot3(normal, L))].push(pathOf(quad.map((point) => iso(point, P)), true));
+    }
+    const hull = [A, B].flat().map((point) => iso(point, P));
+    const creases = [];
+    for (let j = 0; j < count; j += 1) {
+      const previous = (j - 1 + count) % count;
+      const here = normals[j];
+      const before = normals[previous];
+      const sharp = dot3(here, before) < Math.cos(0.35);
+      if (!sharp) continue;
+      if (dot3(here, V) <= 1e-6 && dot3(before, V) <= 1e-6) continue;
+      creases.push(pathOf([iso(A[j], P), iso(B[j], P)]));
+    }
+    const ends = [];
+    if (index === 0 && (caps === "ends" || caps === "start")) ends.push({ ring: A, normal: mul3(unit3(sub3(centreOf(A), centreOf(B))), 1) });
+    if (index === rings.length - 2 && (caps === "ends" || caps === "end")) ends.push({ ring: B, normal: unit3(sub3(centreOf(B), centreOf(A))) });
+    for (const cap of ends) {
+      if (dot3(cap.normal, V) <= 1e-6) continue;
+      buckets[bandOf(dot3(cap.normal, L))].push(pathOf(cap.ring.map((point) => iso(point, P)), true));
+    }
+    pieces.push({
+      depth: dot3(middle, V),
+      paths: {
+        fill: pathOf(hullOf(hull), true),
+        outline: pathOf(hullOf(hull), true),
+        crease: creases.join(""),
+        top: buckets[4].join(""),
+        shades: buckets.slice(0, 4).map((list) => list.join("")),
+      },
+    });
+  }
+  return pieces.sort((left, right) => left.depth - right.depth);
+}
+
+function loft(rings, P, options = {}) {
+  const pieces = loftPieces(rings, P, options);
+  return {
+    fill: pieces[0].paths.fill,
+    outline: pieces[0].paths.outline,
+    crease: pieces.map((piece) => piece.paths.crease).join(""),
+    top: pieces.map((piece) => piece.paths.top).join(""),
+    shades: [0, 1, 2, 3].map((shade) => pieces.map((piece) => piece.paths.shades[shade]).join("")),
+  };
+}
+// Ribs that follow a meridian of changing radius: a rib row on a bell, a bud or a barrel of revolution.
+function ribsAlong(F, s0, s1, radiusAt, count, P, { phase = 0, steps = 14, least = 0.12, fade = null, seams = false } = {}) {
+  const V = viewOf(P);
+  const lines = [];
+  const h = (s1 - s0) / Math.max(steps, 1) / 8 || 1e-4;
+  const slopeAt = (s) => (radiusAt(Math.min(s1, s + h)) - radiusAt(Math.max(s0, s - h))) / (Math.min(s1, s + h) - Math.max(s0, s - h) || 1);
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    const points = Array.from({ length: steps + 1 }, (_, step) => {
+      const s = s0 + ((s1 - s0) * step) / steps;
+      return pointOf(F, s, radiusAt(s), t);
+    });
+    const radial = radialOf(F, t);
+    const slope = slopeAt((s0 + s1) / 2);
+    const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+    const facing = dot3(normal, V);
+    const d = pathOf(points.map((point) => iso(point, P)));
+    if (fade) {
+      const alpha = fadeOf(facing, fade);
+      if (alpha > 0.02) lines.push({ d, alpha });
+      continue;
+    }
+    if (facing >= least) lines.push(d);
+  }
+  const ends = seams
+    ? [seams === "last" ? "" : arcOf(F, s0, radiusAt(s0), P, { slope: slopeAt(s0) }), seams === "first" ? "" : arcOf(F, s1, radiusAt(s1), P, { slope: slopeAt(s1) })].filter(Boolean)
+    : [];
+  if (fade) return [...lines, ...ends.map((d) => ({ d, alpha: 1 }))];
+  return [...lines, ...ends].join("");
 }
 
 return { viewOf, scaleOf, frameAlong, frameOf, pointOf, disc, sphereOf, prismOf, circleOf, arcOf, dot3, add3, sub3, mul3, unit3, cross3, len3, lightOf, toneOf, radialOf };})();

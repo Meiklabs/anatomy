@@ -42,6 +42,22 @@
 .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
 .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
 .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-solid[data-material]>.iso-fill{fill:var(--mat-fill)}
+.iso-solid[data-material]>.iso-shade[data-shade="0"]{fill:var(--mat-s0)}
+.iso-solid[data-material]>.iso-shade[data-shade="1"]{fill:var(--mat-s1)}
+.iso-solid[data-material]>.iso-shade[data-shade="2"]{fill:var(--mat-s2)}
+.iso-solid[data-material]>.iso-shade[data-shade="3"]{fill:var(--mat-s3)}
+.iso-solid[data-material]>.iso-top{fill:var(--mat-top)}
+.iso-solid[data-material]>.iso-crease,.iso-solid[data-material]>.iso-bevel{stroke:var(--mat-line)}
+.iso-solid[data-material]>.iso-edge{stroke:var(--mat-line)}
+.iso-solid[data-material="leaf"]{--mat-fill:#162b1a;--mat-s0:#1d3722;--mat-s1:#27492d;--mat-s2:#335c38;--mat-s3:#3f6e44;--mat-top:#4d814f;--mat-line:#356b39}
+.iso-solid[data-material="stem"]{--mat-fill:#22341c;--mat-s0:#2a3f22;--mat-s1:#36512a;--mat-s2:#436333;--mat-s3:#50753c;--mat-top:#5e8747;--mat-line:#41682f}
+.iso-solid[data-material="petal"]{--mat-fill:#5a1017;--mat-s0:#6d161f;--mat-s1:#83202a;--mat-s2:#9a2a35;--mat-s3:#b13641;--mat-top:#c94a55;--mat-line:#a8333f}
+.iso-solid[data-material="shell"]{--mat-fill:#5c1214;--mat-s0:#701a1c;--mat-s1:#862326;--mat-s2:#9d2d30;--mat-s3:#b53a3c;--mat-top:#cc4b4c;--mat-line:#8e2a2c}
+.iso-solid[data-material="wood"]{--mat-fill:#241b12;--mat-s0:#2f2419;--mat-s1:#3d2f21;--mat-s2:#4b3a29;--mat-s3:#5a4631;--mat-top:#6b543b;--mat-line:#4a3a2a}
+.iso-solid[data-material="brass"]{--mat-fill:#4a3a17;--mat-s0:#5d4a1d;--mat-s1:#7a6226;--mat-s2:#977a31;--mat-s3:#b49441;--mat-top:#cfae55;--mat-line:#8a6f2c}
+.iso-solid[data-material="skin"]{--mat-fill:#4a2f24;--mat-s0:#593a2c;--mat-s1:#6b4736;--mat-s2:#7d5643;--mat-s3:#8f6650;--mat-top:#a1785f;--mat-line:#6b4636}
+.iso-solid[data-material="water"]{--mat-fill:#123a52;--mat-s0:#16455f;--mat-s1:#1c546f;--mat-s2:#23647f;--mat-s3:#2b7590;--mat-top:#3486a0;--mat-line:#2a6a82}
 .iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
 .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
 .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
@@ -558,7 +574,7 @@ const attrs = (pairs) => Object.entries(pairs)
     .filter(([, value]) => value !== undefined && value !== false)
     .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
     .join("");
-function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, material, inner = "" } = {}) {
     const parts = [];
     if (halo)
         parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
@@ -577,7 +593,7 @@ function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = fa
     if (inner)
         parts.push(inner);
     parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
-    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined, "data-material": material })}>${parts.join("")}</g>`;
 }
 function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
     if (!d)
@@ -754,6 +770,22 @@ const ISO_CSS = `
 .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
 .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
 .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-solid[data-material]>.iso-fill{fill:var(--mat-fill)}
+.iso-solid[data-material]>.iso-shade[data-shade="0"]{fill:var(--mat-s0)}
+.iso-solid[data-material]>.iso-shade[data-shade="1"]{fill:var(--mat-s1)}
+.iso-solid[data-material]>.iso-shade[data-shade="2"]{fill:var(--mat-s2)}
+.iso-solid[data-material]>.iso-shade[data-shade="3"]{fill:var(--mat-s3)}
+.iso-solid[data-material]>.iso-top{fill:var(--mat-top)}
+.iso-solid[data-material]>.iso-crease,.iso-solid[data-material]>.iso-bevel{stroke:var(--mat-line)}
+.iso-solid[data-material]>.iso-edge{stroke:var(--mat-line)}
+.iso-solid[data-material="leaf"]{--mat-fill:#162b1a;--mat-s0:#1d3722;--mat-s1:#27492d;--mat-s2:#335c38;--mat-s3:#3f6e44;--mat-top:#4d814f;--mat-line:#356b39}
+.iso-solid[data-material="stem"]{--mat-fill:#22341c;--mat-s0:#2a3f22;--mat-s1:#36512a;--mat-s2:#436333;--mat-s3:#50753c;--mat-top:#5e8747;--mat-line:#41682f}
+.iso-solid[data-material="petal"]{--mat-fill:#5a1017;--mat-s0:#6d161f;--mat-s1:#83202a;--mat-s2:#9a2a35;--mat-s3:#b13641;--mat-top:#c94a55;--mat-line:#a8333f}
+.iso-solid[data-material="shell"]{--mat-fill:#5c1214;--mat-s0:#701a1c;--mat-s1:#862326;--mat-s2:#9d2d30;--mat-s3:#b53a3c;--mat-top:#cc4b4c;--mat-line:#8e2a2c}
+.iso-solid[data-material="wood"]{--mat-fill:#241b12;--mat-s0:#2f2419;--mat-s1:#3d2f21;--mat-s2:#4b3a29;--mat-s3:#5a4631;--mat-top:#6b543b;--mat-line:#4a3a2a}
+.iso-solid[data-material="brass"]{--mat-fill:#4a3a17;--mat-s0:#5d4a1d;--mat-s1:#7a6226;--mat-s2:#977a31;--mat-s3:#b49441;--mat-top:#cfae55;--mat-line:#8a6f2c}
+.iso-solid[data-material="skin"]{--mat-fill:#4a2f24;--mat-s0:#593a2c;--mat-s1:#6b4736;--mat-s2:#7d5643;--mat-s3:#8f6650;--mat-top:#a1785f;--mat-line:#6b4636}
+.iso-solid[data-material="water"]{--mat-fill:#123a52;--mat-s0:#16455f;--mat-s1:#1c546f;--mat-s2:#23647f;--mat-s3:#2b7590;--mat-top:#3486a0;--mat-line:#2a6a82}
 .iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
 .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
 .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}

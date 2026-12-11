@@ -1,5 +1,5 @@
 import * as React from "react";
-import { pathOf, type Flat, type KeyMark, type LegendKey, type LineTone, type SolidPaths, type Tone } from "../iso-kit";
+import { pathOf, type Flat, type KeyMark, type LegendKey, type LineTone, type Material, type SolidPaths, type Tone } from "../iso-kit";
 import { Stage } from "./live";
 
 interface SolidProps {
@@ -10,13 +10,14 @@ interface SolidProps {
   lit?: boolean;
   flat?: boolean;
   className?: string;
+  material?: Material;
   inner?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-export function Solid({ paths, tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner, children }: SolidProps) {
+export function Solid({ paths, tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, material, inner, children }: SolidProps) {
   return (
-    <g className={className ? `iso-solid ${className}` : "iso-solid"} data-lit={lit ? "" : undefined} data-seamless={paths.seamless ? "" : undefined}>
+    <g className={className ? `iso-solid ${className}` : "iso-solid"} data-lit={lit ? "" : undefined} data-seamless={paths.seamless ? "" : undefined} data-material={material}>
       {halo ? <path className="iso-halo" d={paths.fill} /> : null}
       <path className="iso-fill" d={paths.fill} />
       {flat ? null : paths.shades.map((d, shade) => (d ? <path key={shade} className="iso-shade" data-shade={shade} d={d} /> : null))}
